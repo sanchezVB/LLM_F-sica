@@ -461,9 +461,11 @@ def delta_macro(notas_a: dict[str, np.ndarray], notas_b: dict[str, np.ndarray],
 
 
 def ler_listas_lacradas(arquivo: Path, sha256: str) -> dict:
-    """As listas lacradas de uma sonda de teste (`g2_saidas/sondas_teste_*_listas.json`),
-    abertas só no veredito: os bytes têm de ter o SHA-256 que o agregado versionado gravou
-    antes do treino."""
+    """As listas lacradas de uma sonda de teste (`g2_saidas/sondas_teste_*_listas.json`). Os
+    bytes têm de ter o SHA-256 que o agregado versionado gravou antes do treino. Antes do
+    veredito, só um contador automático as abre, para gravar totais (§3.7.3;
+    `scripts/contar_condicao3.py`); em 2026-11, scripts não versionados as abriram para o
+    mesmo fim (DOC-12 §3.7.4 itens 33 e 35)."""
     dados = Path(arquivo).read_bytes()
     if hashlib.sha256(dados).hexdigest() != sha256:
         raise ProtocoloMudou(f"{Path(arquivo).name} não tem o SHA-256 lacrado no agregado")
@@ -473,9 +475,9 @@ def ler_listas_lacradas(arquivo: Path, sha256: str) -> dict:
 def sinal_da_condicao_3(listas: dict) -> dict[str, dict[str, list[str]]]:
     """O sinal que entra na condição 3 do G2.1 (emenda 4, decisão do dono em 2026-11-07,
     antes de qualquer sonda no teste): a S1 com o critério pré-registrado de 13 fichas e a
-    S2 só com trecho comum de ≥32 fichas. Na S2, 13 fichas de LaTeX acompanham o estilo e o
-    tamanho da solução, não a memória (dev, DOC-12 §3.7.4 item 28). `listas` são as lacradas
-    ({"suspeitos": …, "trecho_longo": …})."""
+    S2 só com trecho comum de ≥32 fichas. Na S2, o que o 13-grama mede não foi isolado, e a
+    sensibilidade das duas listas à memória não foi medida (DOC-12 §3.7.4 itens 28, 33 e
+    35). `listas` são as lacradas ({"suspeitos": …, "trecho_longo": …})."""
     s1, longos = listas["suspeitos"], listas["trecho_longo"]
     return {b: {"S1": list(s1.get(b, {}).get("S1", [])),
                 "S2": list(longos.get(b, {}).get("S2", []))}

@@ -40,6 +40,25 @@ def test_simular_phigen_sobe_a_nota_e_respeita_o_teto():
     assert abs(c["x"].mean() - 0.09) < 0.01 and 0.25 < (c["x"] > 0).mean() < 0.35
 
 
+def test_marcas_correlacionadas_guardam_a_taxa_e_a_razao():
+    rng = np.random.default_rng(3)
+    base = {"x": [0.1] * 40000}
+    ganharam = {"x": np.arange(40000) < 12000}            # 30% ganharam
+    m = pg.marcas(rng, base, {"x": 0.13}, ganharam, 3.0)["x"]
+    assert abs(m.mean() - 0.13) < 0.01                     # a taxa total não muda
+    assert 2.7 < m[:12000].mean() / m[12000:].mean() < 3.3   # 3× mais prováveis em quem ganhou
+    assert abs(pg.marcas(rng, base, {"x": 0.13}, ganharam, 1.0)["x"].mean() - 0.13) < 0.01
+    assert not pg.marcas(rng, base, None, ganharam, 3.0)["x"].any()
+
+
+def test_simular_devolve_quem_ganhou():
+    rng = np.random.default_rng(4)
+    notas, quem = pg.simular_com_escolhidos(rng, {"x": [0.0] * 4000}, {"x": 16}, 9.0, 0.3)
+    assert 0.25 < quem["x"].mean() < 0.35 and not (notas["x"][~quem["x"]] > 0).any()
+    _, todos = pg.simular_com_escolhidos(rng, {"x": [0.0] * 10}, {"x": 4}, 5.0, None)
+    assert todos["x"].all()
+
+
 def test_pontos_de_80_no_ganho_nominal_e_no_efetivo():
     por = {"10.0": {"poder": 0.0, "delta_macro_medio": 9.5},
            "12.0": {"poder": 0.6, "delta_macro_medio": 11.0},

@@ -13,15 +13,17 @@ O que faz, por base:
 2. Simula um ΦGen com ganho verdadeiro de Δ pontos em cada benchmark (o macro é a média,
    logo Δ_macro = Δ): a nota do item i é Binomial(k_b, p_i')/k_b, com p_i a nota medida da
    base, e a base fica como foi medida. O ganho é uniforme (p_i' = p_i + Δ/100) ou
-   concentrado em 30% dos itens, sorteados (p_i' = p_i + Δ/0,3, teto 1): é assim que um
-   modelo ganha de verdade, e isso alarga a variância do delta pareado. Aplica
+   concentrado em 30% dos itens, sorteados (p_i' = p_i + Δ/0,3, teto 1), o que alarga a
+   variância do delta pareado. Os 30% são HIPÓTESE, sem dado por trás: vieram do cenário de
+   estresse da revisão e foram adotados depois de ver o uniforme (DOC-12 item 33). Aplica
    `g2.decidir_g2_1` como está (bootstrap pareado por agrupamento, 10.000 réplicas) e conta
    quantas vezes PASSA.
-3. Quatro cenários: (a) a regra com ganho uniforme (o limite otimista); (b) a regra com o
-   ganho concentrado (o que vale); (c) o ganho concentrado com marcas de memorização nova
-   sorteadas ao acaso nas taxas do placebo 8B×1,7B da lista híbrida (DOC-12 item 31), que a
-   condição 3 tira; (d) decodificação gulosa (k=1) com o ganho concentrado, para comparar
-   com o erro-padrão declarado.
+3. Cenários: (a) ganho uniforme; (b) ganho concentrado; (c) concentrado com marcas de
+   memorização nova, que a condição 3 tira, sorteadas ao acaso nas taxas do placebo 8B×1,7B
+   (DOC-12 item 31), com a lista híbrida e com a de 13 fichas; (d) as mesmas marcas 3× mais
+   prováveis nos itens que ganharam (o estresse da revisão); (e) gulosa (k=1), só para
+   comparar com o erro-padrão declarado: a regra decide com avg@k. Com 150 réplicas, o poder tem erro de Monte Carlo de ~3 pontos (1 erro-padrão a 80%).
+4. Grava a cada cenário e retoma do que já está gravado, com as mesmas réplicas e notas.
 
 Sai só com agregados: o erro-padrão do macro, o poder por ganho e o ganho em que ele chega
 a 80%. A guarda `__main__` é obrigatória: o corretor isolado sobe por spawn.
@@ -46,9 +48,11 @@ from phifm.eval import g2, g2_geracao, g2_itens  # noqa: E402
 AVAL = RAIZ / "data/processed/avaliacao"
 SAIDAS = AVAL / "g2_saidas"
 GANHOS = (0.0, 8.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0)
-# as taxas de "memorização nova" do placebo 8B×1,7B com a lista híbrida (DOC-12 item 31)
+# as taxas de "memorização nova" do placebo 8B×1,7B (DOC-12 item 31): lista híbrida e de 13 fichas
 MARCAS_PLACEBO = {"ugphysics": 0.056, "olympiadbench": 0.097, "phybench": 0.020, "scibench": 0.259}
-FRACAO_CONCENTRADA = 0.3      # o ganho cai em 30% dos itens: o cenário de estresse da revisão
+MARCAS_PLACEBO_13 = {"ugphysics": 0.133, "olympiadbench": 0.106, "phybench": 0.160, "scibench": 0.259}
+FRACAO_CONCENTRADA = 0.3      # o ganho cai em 30% dos itens: HIPÓTESE, sem dado por trás
+RAZAO_ESTRESSE = 3.0          # as marcas são 3× mais prováveis nos itens que ganharam
 SEMENTE = g2.SEMENTE_G2 + 11
 
 
@@ -144,27 +148,50 @@ def simular_phigen(rng: np.random.Generator, notas_base: dict, k: dict[str, int]
                    ganho: float, fracao: float | None = None) -> dict[str, np.ndarray]:
     """As notas de um ΦGen com ganho verdadeiro de `ganho` pontos em cada benchmark: uniforme
     nos itens ou, com `fracao`, concentrado numa fração sorteada deles (p_i + Δ/fração, com
-    teto 1), que é como um modelo ganha de verdade e alarga a variância do delta."""
-    saida = {}
+    teto 1). A concentração é hipótese (DOC-12 item 33) e alarga a variância do delta."""
+    return simular_com_escolhidos(rng, notas_base, k, ganho, fracao)[0]
+
+
+def simular_com_escolhidos(rng: np.random.Generator, notas_base: dict, k: dict[str, int],
+                           ganho: float, fracao: float | None
+                           ) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """As notas e quais itens ganharam (todos, quando o ganho é uniforme)."""
+    saida, quais = {}, {}
     for b, p in notas_base.items():
         p = np.asarray(p, dtype=float)
         if fracao is None:
+            escolhidos = np.ones(len(p), dtype=bool)
             alvo = p + ganho / 100
         else:
             escolhidos = rng.random(len(p)) < fracao
             alvo = p + np.where(escolhidos, ganho / 100 / fracao, 0.0)
         saida[b] = rng.binomial(k[b], np.clip(alvo, 0, 1)) / k[b]
+        quais[b] = escolhidos
+    return saida, quais
+
+
+def marcas(rng: np.random.Generator, notas_base: dict, taxas: dict[str, float] | None,
+           ganharam: dict[str, np.ndarray] | None = None, razao: float = 1.0) -> dict:
+    """As marcas de memorização nova, sorteadas na taxa total de cada benchmark. Com
+    `razao` > 1, um item que ganhou tem `razao`× a chance dos outros de ser marcado, e a taxa
+    total não muda: P(não ganhou) = r / (1 + (razao−1)·f), com f a fração que ganhou."""
+    saida = {}
+    for b, p in notas_base.items():
+        if not taxas:
+            saida[b] = np.zeros(len(p), dtype=bool)
+        elif ganharam is None or razao == 1.0:
+            saida[b] = rng.random(len(p)) < taxas[b]
+        else:
+            f = float(np.mean(ganharam[b]))
+            base = taxas[b] / (1 + (razao - 1) * f)
+            saida[b] = rng.random(len(p)) < np.where(ganharam[b], min(1.0, razao * base), base)
     return saida
-
-
-def marcas(rng: np.random.Generator, notas_base: dict, taxas: dict[str, float] | None) -> dict:
-    return {b: (rng.random(len(p)) < taxas[b]) if taxas else np.zeros(len(p), dtype=bool)
-            for b, p in notas_base.items()}
 
 
 def poder(notas_base: dict, grupos: dict, k: dict[str, int], ganhos=GANHOS, replicas: int = 150,
           n_bootstrap: int = g2.N_BOOTSTRAP, taxas_de_marcas: dict | None = None,
-          fracao: float | None = None, semente: int = SEMENTE, aviso=None) -> dict:
+          fracao: float | None = None, semente: int = SEMENTE, aviso=None,
+          razao_marcas: float = 1.0) -> dict:
     """Por ganho: a fração de réplicas em que o G2.1 PASSA, o erro-padrão do macro (a meia
     largura do IC 95% / 1,96), o Δ_macro médio que saiu, e o ganho em que o poder chega a
     80%, por interpolação."""
@@ -174,10 +201,10 @@ def poder(notas_base: dict, grupos: dict, k: dict[str, int], ganhos=GANHOS, repl
         t0 = time.time()
         passa, ep, delta, c1, c2, c3 = [], [], [], [], [], []
         for _ in range(replicas):
-            phigen = simular_phigen(rng, notas_base, k, ganho, fracao)
+            phigen, ganharam = simular_com_escolhidos(rng, notas_base, k, ganho, fracao)
             d = g2.decidir_g2_1(phigen, {b: np.asarray(p) for b, p in notas_base.items()}, grupos,
-                                marcas(rng, notas_base, taxas_de_marcas), n_bootstrap=n_bootstrap,
-                                semente=int(rng.integers(2**31)))
+                                marcas(rng, notas_base, taxas_de_marcas, ganharam, razao_marcas),
+                                n_bootstrap=n_bootstrap, semente=int(rng.integers(2**31)))
             passa.append(d["passa"])
             lo, hi = d["todos"]["ic_macro"]
             ep.append((hi - lo) / 2 / 1.96)
@@ -210,7 +237,8 @@ def _onde_cruza(xs: list[float], ys: list[float], alvo: float = 0.8) -> float | 
 def pontos_de_80(por_ganho: dict) -> dict:
     """Onde o poder chega a 80%, por interpolação: no ganho NOMINAL e no EFETIVO (o Δ_macro
     médio que saiu). No ganho concentrado, o teto de nota 1 corta parte do ganho nos itens
-    fáceis, e o efetivo fica abaixo do nominal: ele é o eixo honesto."""
+    fáceis, e o efetivo fica abaixo do nominal. O eixo efetivo foi escolhido depois de ver
+    o nominal (DOC-12 item 33). A interpolação é linear, numa grade de 1 ponto."""
     gs = sorted(por_ganho, key=float)
     ys = [por_ganho[g]["poder"] for g in gs]
     efetivos = [por_ganho[g].get("delta_macro_medio") for g in gs]
@@ -244,8 +272,20 @@ def main() -> int:
                                "base": "fixa, como medida", "k": k,
                                "agrupamentos": {b: (len(set(g)) if g else "itens") for b, g in grupos.items()},
                                "itens": {b: sum(i.bench == b for i in itens) for b in g2.BENCH_G2_1},
-                               "marcas_placebo": MARCAS_PLACEBO, "semente": SEMENTE},
+                               "marcas_placebo": MARCAS_PLACEBO,
+                               "marcas_placebo_13_fichas": MARCAS_PLACEBO_13,
+                               "razao_estresse": RAZAO_ESTRESSE, "semente": SEMENTE},
                  "por_base": {}}
+    destino = AVAL / "g2_poder_g2_1.json"
+    antes = json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else {}
+    resultado["por_base"] = dict(antes.get("por_base", {}))      # nada do que já existe se perde
+    if "nota_pontos_de_80" in antes:
+        resultado["nota_pontos_de_80"] = antes["nota_pontos_de_80"]
+
+    def gravar():
+        resultado["segundos"] = round(time.time() - t0)
+        destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n",
+                           encoding="utf-8")
 
     def aviso(txt):
         print("   " + txt, flush=True)
@@ -257,19 +297,27 @@ def main() -> int:
         print(f"{modelo}: notas conferidas com o agregado: {medias}", flush=True)
         por = {"hash_config": hc, "acerto_por_benchmark": medias,
                "sha256_notas": hashlib.sha256(cache.read_bytes()).hexdigest(), "cenarios": {}}
-        for nome, kk, taxas, fracao in (
-                ("regra_ganho_uniforme", k, None, None),
-                ("regra_ganho_concentrado_30", k, None, FRACAO_CONCENTRADA),
-                ("regra_com_marcas_do_placebo", k, MARCAS_PLACEBO, FRACAO_CONCENTRADA),
-                ("gulosa_k1", dict.fromkeys(k, 1), None, FRACAO_CONCENTRADA)):
+        feitos = antes.get("por_base", {}).get(modelo, {})
+        if feitos.get("sha256_notas") == por["sha256_notas"]:
+            por["cenarios"] = {n: c for n, c in feitos.get("cenarios", {}).items()
+                               if (c.get("replicas"), c.get("n_bootstrap")) == (a.replicas, a.bootstrap)}
+        resultado["por_base"][modelo] = por
+        for nome, kk, taxas, fracao, razao in (
+                ("regra_ganho_uniforme", k, None, None, 1.0),
+                ("regra_ganho_concentrado_30", k, None, FRACAO_CONCENTRADA, 1.0),
+                ("regra_com_marcas_do_placebo", k, MARCAS_PLACEBO, FRACAO_CONCENTRADA, 1.0),
+                ("regra_com_marcas_do_placebo_13", k, MARCAS_PLACEBO_13, FRACAO_CONCENTRADA, 1.0),
+                ("regra_hibrida_marcas_3x", k, MARCAS_PLACEBO, FRACAO_CONCENTRADA, RAZAO_ESTRESSE),
+                ("regra_13_marcas_3x", k, MARCAS_PLACEBO_13, FRACAO_CONCENTRADA, RAZAO_ESTRESSE),
+                ("gulosa_k1", dict.fromkeys(k, 1), None, FRACAO_CONCENTRADA, 1.0)):
+            if nome in por["cenarios"]:
+                print(f"{modelo} · {nome}: já gravado", flush=True)
+                continue
             print(f"{modelo} · {nome}:", flush=True)
             por["cenarios"][nome] = poder(notas, grupos, kk, replicas=a.replicas,
                                           n_bootstrap=a.bootstrap, taxas_de_marcas=taxas,
-                                          fracao=fracao, aviso=aviso)
-        resultado["por_base"][modelo] = por
-        resultado["segundos"] = round(time.time() - t0)
-        (AVAL / "g2_poder_g2_1.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n",
-                                                 encoding="utf-8")
+                                          fracao=fracao, razao_marcas=razao, aviso=aviso)
+            gravar()
     for modelo, por in resultado["por_base"].items():
         for nome, c in por["cenarios"].items():
             print(f"{modelo} {nome}: EP {c['erro_padrao_macro']:.2f} · 80% em +{c['ganho_para_poder_80']} · "

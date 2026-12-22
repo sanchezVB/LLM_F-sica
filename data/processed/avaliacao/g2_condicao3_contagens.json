@@ -1,0 +1,130 @@
+{
+ "o_que_e": "G2.1, condição 3: totais das listas lacradas das sondas de teste, sem ids (DOC-12 §3.7.3 e §3.7.4 item 35; scripts/contar_condicao3.py)",
+ "sha256_listas": {
+  "1.7B": "9eee1b2fd51f85df3e3e16917201c09d03b320fcd6a4536189ca4cc5cc2a9e20",
+  "8B": "a5a7275004c8388574fbd5dd992ea295fe1138bde7539ebc57415051318160c2"
+ },
+ "itens_por_benchmark": {
+  "ugphysics": 1999,
+  "olympiadbench": 236,
+  "phybench": 100,
+  "scibench": 193
+ },
+ "regra_em_vigor": "hibrida",
+ "com_sinal": {
+  "13_fichas": {
+   "1.7B": {
+    "ugphysics": {
+     "itens": 814,
+     "fracao": 0.4072
+    },
+    "olympiadbench": {
+     "itens": 150,
+     "fracao": 0.6356
+    },
+    "phybench": {
+     "itens": 38,
+     "fracao": 0.38
+    },
+    "scibench": {
+     "itens": 29,
+     "fracao": 0.1503
+    }
+   },
+   "8B": {
+    "ugphysics": {
+     "itens": 961,
+     "fracao": 0.4807
+    },
+    "olympiadbench": {
+     "itens": 167,
+     "fracao": 0.7076
+    },
+    "phybench": {
+     "itens": 49,
+     "fracao": 0.49
+    },
+    "scibench": {
+     "itens": 75,
+     "fracao": 0.3886
+    }
+   }
+  },
+  "hibrida": {
+   "1.7B": {
+    "ugphysics": {
+     "itens": 259,
+     "fracao": 0.1296
+    },
+    "olympiadbench": {
+     "itens": 104,
+     "fracao": 0.4407
+    },
+    "phybench": {
+     "itens": 7,
+     "fracao": 0.07
+    },
+    "scibench": {
+     "itens": 29,
+     "fracao": 0.1503
+    }
+   },
+   "8B": {
+    "ugphysics": {
+     "itens": 315,
+     "fracao": 0.1576
+    },
+    "olympiadbench": {
+     "itens": 121,
+     "fracao": 0.5127
+    },
+    "phybench": {
+     "itens": 5,
+     "fracao": 0.05
+    },
+    "scibench": {
+     "itens": 75,
+     "fracao": 0.3886
+    }
+   }
+  }
+ },
+ "placebo_8B_sobre_1.7B": {
+  "13_fichas": {
+   "ugphysics": {
+    "itens": 266,
+    "fracao": 0.1331
+   },
+   "olympiadbench": {
+    "itens": 25,
+    "fracao": 0.1059
+   },
+   "phybench": {
+    "itens": 16,
+    "fracao": 0.16
+   },
+   "scibench": {
+    "itens": 50,
+    "fracao": 0.2591
+   }
+  },
+  "hibrida": {
+   "ugphysics": {
+    "itens": 112,
+    "fracao": 0.056
+   },
+   "olympiadbench": {
+    "itens": 23,
+    "fracao": 0.0975
+   },
+   "phybench": {
+    "itens": 2,
+    "fracao": 0.02
+   },
+   "scibench": {
+    "itens": 50,
+    "fracao": 0.2591
+   }
+  }
+ }
+}
