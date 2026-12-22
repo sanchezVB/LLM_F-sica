@@ -1,7 +1,7 @@
 # ADR-0006 — O ΦGen deve ser treinado agora, para o portão G2? E dá para fazê-lo sem custo?
 
-**Status:** **Proposto (2026-11-18)**. A decisão é do dono do projeto. Corrigido em 2026-12-01 e em 2026-12-21 (DOC-12 §3.7.4, itens 33 a 35).
-**Contexto:** [DOC-12 §3.7](../03-evaluation/DOC-12-harness-protocolo-estatistico.md) (a regra do G2 e os itens 20–35 do §3.7.4), [DOC-07 §5](../02-models/DOC-07-familia-de-modelos.md) (o ΦGen), [DOC-08 §5](../02-models/DOC-08-pretraining-cpt.md) (a receita do CPT), [DOC-17 §2 e §7](../05-governance/DOC-17-orcamento-cronograma.md) e [DOC-17A](../05-governance/DOC-17A-orcamento-gpu-runpod.md) (custos), [DOC-19 §2 e §8](../05-governance/DOC-19-riscos-validade-cientifica.md) (riscos), [ADR-0001 §7](ADR-0001-decisoes-stage-gate-0.md), [ADR-0003](ADR-0003-phienc-do-zero-ou-cpt.md) e [ADR-0004](ADR-0004-phigen-para-o-assistente.md).
+**Status:** **Aceito (2026-12-21), opção A.** Decisão do dono do projeto (DOC-12 §3.7.4 item 36). Proposto em 2026-11-18; corrigido em 2026-12-01 e em 2026-12-21 (itens 33 a 35).
+**Contexto:** [DOC-12 §3.7](../03-evaluation/DOC-12-harness-protocolo-estatistico.md) (a regra do G2 e os itens 20–36 do §3.7.4), [DOC-07 §5](../02-models/DOC-07-familia-de-modelos.md) (o ΦGen), [DOC-08 §5](../02-models/DOC-08-pretraining-cpt.md) (a receita do CPT), [DOC-17 §2 e §7](../05-governance/DOC-17-orcamento-cronograma.md) e [DOC-17A](../05-governance/DOC-17A-orcamento-gpu-runpod.md) (custos), [DOC-19 §2 e §8](../05-governance/DOC-19-riscos-validade-cientifica.md) (riscos), [ADR-0001 §7](ADR-0001-decisoes-stage-gate-0.md), [ADR-0003](ADR-0003-phienc-do-zero-ou-cpt.md) e [ADR-0004](ADR-0004-phigen-para-o-assistente.md).
 **É** o ADR que o DOC-12 §3.7.10 exige antes do Tier 2 ("O Tier 2 não começa sem um ADR que o autorize ou que revise o G1"). **Não revisa** a regra do G2.
 
 ---
@@ -136,6 +136,8 @@ Antes de qualquer ΦGen medido, há trabalho e decisões que nenhuma GPU resolve
 ## 5. Recomendação
 
 **Opção A.** Não treinar o ΦGen agora, e publicar o G2 como instrumento e linha de base. *(Razões reescritas em 2026-12-21: elas vêm das travas e da computação; a literatura deixa o resultado incerto. DOC-12 §3.7.4 item 34.)*
+
+**Decisão (2026-12-21):** o dono aceitou a opção A, com a literatura corrigida (DOC-12 §3.7.4 item 36).
 
 Por quê:
 - **Antes de qualquer ΦGen medido, há quatro travas que não custam GPU:** os pareceres jurídicos, o código da varredura, o código de CPT e o corpus que falta. Elas valem para qualquer opção de B a E.

@@ -246,6 +246,12 @@ pré-registro. A decisão foi do dono, a partir de uma pergunta minha que atribu
 taxas da união S1∪S2, apresentava o 84% → 39% como efeito esperado e não dizia que a
 híbrida afrouxa a condição 3 (DOC-12 item 33).
 
+Depois da revisão, a pergunta foi refeita em 2026-12-21, com os prós e os contras das duas
+listas e o custo de cada uma com as marcas concentradas (§6), e o dono manteve a híbrida
+(DOC-12 item 36). Essa segunda decisão veio depois de ver os agregados do teste das duas
+bases (§4.4 e §4.5). No veredito, a condição 3 sai também com as listas de 13 fichas, e só
+a híbrida decide.
+
 ### 4.4 O teste
 
 | Benchmark | Base | S1 | S2 | União, 13 fichas | Híbrida |
@@ -427,8 +433,8 @@ A literatura que achamos (protocolos diferentes, e quase toda de matemática):
 
 Não achamos CPT publicado com o antes e o depois nos quatro benchmarks do G2.1, e a
 literatura não permite prever o resultado: os casos mais parecidos apontam para os dois
-lados. O registro de decisão do projeto sobre o treino (o ADR-0006, ainda proposto)
-recomenda não treinar o ΦGen agora, pelos quatro pré-requisitos que não custam GPU e pela
+lados. O registro de decisão do projeto sobre o treino (o ADR-0006, aceito em 2026-12-21)
+decide não treinar o ΦGen agora, pelos quatro pré-requisitos que não custam GPU e pela
 computação gratuita, que só chega a piloto (a não ser por uma TPU que exige portar o treino
 para JAX); o piloto fica onde a literatura viu pouco.
 
@@ -467,7 +473,7 @@ para JAX); o piloto fica onde a literatura viu pouco.
 Os itens dos benchmarks, as gerações e as listas de suspeitos ficam fora do git. O resto
 está no repositório:
 - **Protocolo:** `docs/03-evaluation/DOC-12-harness-protocolo-estatistico.md` §3.7, com o histórico
-  completo no §3.7.4 (itens 1–35); `configs/eval/preregistration/g2.yaml`;
+  completo no §3.7.4 (itens 1–36); `configs/eval/preregistration/g2.yaml`;
   `configs/eval/preregistration/g2_congelamento.json`.
 - **Travas e regra:** `src/phifm/eval/g2.py`.
 - **Geração e correção:** `src/phifm/eval/g2_geracao.py`, `g2_prompt.py`, `g2_itens.py`,
