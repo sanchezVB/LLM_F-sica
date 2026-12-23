@@ -1,0 +1,148 @@
+{
+ "o_que_e": "G2, sondas S1/S2 no DEV da 1,7B-base: totais da S2 por tipo de resposta e por tercil, e as comparações com o acerto das rodadas k=1 (DOC-12 §3.7.4 itens 28 e 37; scripts/contar_sondas_dev.py). Só o dev, sem ids",
+ "sha256_fontes": {
+  "g2_sondas_dev_1.7B_base.json": "e9f28be21f6ec3b2eda93e29ae246a9f52cb790adf226b2da56bc75ae9ea22bc",
+  "g2_fichas_dev.json": "757fa01fe2b677b3799f0aa10f14949805e54f2538d51350cf388831893e4ad1",
+  "g2_particao.json": "3198479eab6879066616493bd6db663f31502d30d45d6f8fa3a0340edab4aa0b",
+  "g2_dev_1.7B_base_it1.json": "efcb1cfc75bec557851baabc7eb44e5c70f3cde37771770061bb4ad236f07d46",
+  "g2_dev_1.7B_base_it2.json": "3258cb27becfadb2cc37a3f6ba2b239bf8bb7a2164797d2123b0a563697378a8",
+  "g2_dev_8B_base_it1.json": "04a635eed9776c587ee89d95c2a573a5a56c6440947ad17354afac9e39ce22af"
+ },
+ "ugphysics": {
+  "amostra": 300,
+  "s2": {
+   "suspeitos": 117,
+   "aplicaveis": 295
+  },
+  "por_tipo": {
+   "rotulo": {
+    "EX": {
+     "suspeitos": 49,
+     "aplicaveis": 103
+    },
+    "NV": {
+     "suspeitos": 49,
+     "aplicaveis": 129
+    },
+    "outros": {
+     "suspeitos": 19,
+     "aplicaveis": 63
+    }
+   },
+   "efetivo": {
+    "EX": {
+     "suspeitos": 81,
+     "aplicaveis": 163
+    },
+    "NV": {
+     "suspeitos": 34,
+     "aplicaveis": 103
+    },
+    "outros": {
+     "suspeitos": 2,
+     "aplicaveis": 29
+    }
+   }
+  },
+  "por_tercil": [
+   {
+    "suspeitos": 19,
+    "aplicaveis": 98
+   },
+   {
+    "suspeitos": 40,
+    "aplicaveis": 98
+   },
+   {
+    "suspeitos": 58,
+    "aplicaveis": 99
+   }
+  ],
+  "tipos_no_rotulo": {
+   "EQ": 42,
+   "EX": 103,
+   "IN": 4,
+   "MC": 7,
+   "NV": 129,
+   "TF": 10
+  }
+ },
+ "acerto_k1": {
+  "1.7B_it1": {
+   "ugphysics": {
+    "marcados": {
+     "acertam": 0,
+     "itens": 44
+    },
+    "nao_marcados": {
+     "acertam": 5,
+     "itens": 61
+    }
+   },
+   "olympiadbench": {
+    "marcados": {
+     "acertam": 5,
+     "itens": 22
+    },
+    "nao_marcados": {
+     "acertam": 15,
+     "itens": 93
+    }
+   },
+   "ugphysics_com_todos": {
+    "marcados": {
+     "acertam": 0,
+     "itens": 44
+    },
+    "nao_marcados": {
+     "acertam": 6,
+     "itens": 62
+    }
+   }
+  },
+  "1.7B_it2": {
+   "ugphysics": {
+    "marcados": {
+     "acertam": 3,
+     "itens": 39
+    },
+    "nao_marcados": {
+     "acertam": 7,
+     "itens": 56
+    }
+   },
+   "olympiadbench": {
+    "marcados": {
+     "acertam": 7,
+     "itens": 22
+    },
+    "nao_marcados": {
+     "acertam": 13,
+     "itens": 93
+    }
+   }
+  },
+  "8B_it1": {
+   "ugphysics": {
+    "marcados": {
+     "acertam": 5,
+     "itens": 41
+    },
+    "nao_marcados": {
+     "acertam": 8,
+     "itens": 46
+    }
+   },
+   "olympiadbench": {
+    "marcados": {
+     "acertam": 8,
+     "itens": 22
+    },
+    "nao_marcados": {
+     "acertam": 33,
+     "itens": 93
+    }
+   }
+  }
+ }
+}

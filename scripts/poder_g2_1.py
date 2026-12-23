@@ -54,6 +54,23 @@ MARCAS_PLACEBO_13 = {"ugphysics": 0.133, "olympiadbench": 0.106, "phybench": 0.1
 FRACAO_CONCENTRADA = 0.3      # o ganho cai em 30% dos itens: HIPÓTESE, sem dado por trás
 RAZAO_ESTRESSE = 3.0          # as marcas são 3× mais prováveis nos itens que ganharam
 SEMENTE = g2.SEMENTE_G2 + 11
+O_QUE_E = ("G2.1: o poder da regra (DOC-12 §3.7.6) recalculado com as bases medidas, sem mudar a "
+           "regra. O ΦGen é simulado sobre a nota medida de cada item da base, em sete cenários: o "
+           "ganho uniforme nos itens; o ganho concentrado em 30% deles; o concentrado com as marcas "
+           "de memorização nova ao acaso, nas taxas do placebo da lista híbrida e da de 13 fichas; as "
+           "mesmas marcas 3× mais prováveis nos itens que ganham, com cada lista; e uma amostra por "
+           "item no ΦGen (k=1), concentrado, que a regra não usa. Os quatro cenários com marcas "
+           "sorteiam as mesmas réplicas; os outros, réplicas diferentes. Nas mesmas réplicas, a regra "
+           "sem a condição 3 é a condição 1 quando a condição 2 passa em todas, o que se lê no "
+           "por_ganho")
+NOTA_PONTOS_DE_80 = (
+    "O ganho_efetivo_para_poder_80 é interpolado linearmente no Δ_macro médio que saiu, numa grade "
+    "de 1 ponto (pontos_de_80); no probit, o ponto desce de 0,005 a 0,23 (DOC-12 §3.7.4 itens 32 e "
+    "37). Os cenários com 'simulado_em' trazem a data e os segundos da simulação. Os sem esse campo "
+    "vêm de execuções anteriores: os quatro de 2026-11-16 (o uniforme, o concentrado, o concentrado "
+    "com as marcas da híbrida e o k=1), cujo ponto efetivo foi derivado em 2026-11-18 do por_ganho "
+    "gravado; e os três de 2026-12-21 (as marcas da lista de 13 fichas e as marcas 3×, com as duas "
+    "listas), com o ponto calculado ao simular, numa execução de 2.271 s nas duas bases")
 
 
 # ── as notas da base, por item ───────────────────────────────────────────────
@@ -261,10 +278,7 @@ def main() -> int:
              if i.id not in fora.get(b, set())]
     grupos = grupos_do_teste(itens)
     k = m.K_TESTE
-    t0 = time.time()
-    resultado = {"o_que_e": "G2.1: o poder da regra (DOC-12 §3.7.6) recalculado com as bases "
-                            "medidas, sem mudar a regra; ΦGen simulado com ganho uniforme por "
-                            "benchmark sobre a nota medida de cada item da base",
+    resultado = {"o_que_e": O_QUE_E,
                  "premissas": {"ganho": "Δ_b = Δ em cada benchmark (o macro é a média); uniforme nos "
                                         "itens, ou concentrado numa fração sorteada deles (p_i + Δ/fração, teto 1)",
                                "fracao_concentrada": FRACAO_CONCENTRADA,
@@ -279,11 +293,9 @@ def main() -> int:
     destino = AVAL / "g2_poder_g2_1.json"
     antes = json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else {}
     resultado["por_base"] = dict(antes.get("por_base", {}))      # nada do que já existe se perde
-    if "nota_pontos_de_80" in antes:
-        resultado["nota_pontos_de_80"] = antes["nota_pontos_de_80"]
+    resultado["nota_pontos_de_80"] = NOTA_PONTOS_DE_80
 
     def gravar():
-        resultado["segundos"] = round(time.time() - t0)
         destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n",
                            encoding="utf-8")
 
@@ -314,10 +326,14 @@ def main() -> int:
                 print(f"{modelo} · {nome}: já gravado", flush=True)
                 continue
             print(f"{modelo} · {nome}:", flush=True)
+            t0 = time.time()
             por["cenarios"][nome] = poder(notas, grupos, kk, replicas=a.replicas,
                                           n_bootstrap=a.bootstrap, taxas_de_marcas=taxas,
                                           fracao=fracao, razao_marcas=razao, aviso=aviso)
+            por["cenarios"][nome]["simulado_em"] = time.strftime("%Y-%m-%d")  # data local
+            por["cenarios"][nome]["segundos"] = round(time.time() - t0)
             gravar()
+    gravar()  # os metadados saem atualizados mesmo sem cenário novo
     for modelo, por in resultado["por_base"].items():
         for nome, c in por["cenarios"].items():
             print(f"{modelo} {nome}: EP {c['erro_padrao_macro']:.2f} · 80% em +{c['ganho_para_poder_80']} · "

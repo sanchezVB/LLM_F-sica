@@ -1,8 +1,8 @@
 # Antes de treinar: um portão pré-registrado para o pré-treino continuado em Física, e as duas bases medidas
 
-**Rascunho.** Não submetido, não revisado por ninguém além de mim. Corrigido em 2026-12-01
-e em 2026-12-21 (errata no DOC-12 §3.7.4, itens 33 a 35). Ver §10 antes de usar qualquer
-número daqui, e §11 antes de usar qualquer citação.
+**Rascunho.** Não submetido. Nenhuma pessoa o revisou: só eu e agentes Claude (§11).
+Corrigido em 2026-12-01 e duas vezes em 2026-12-21 (errata no DOC-12 §3.7.4, itens 33 a 35
+e 37). Ver §10 antes de usar qualquer número daqui, e §11 antes de usar qualquer citação.
 
 **Autoria:** o trabalho experimental é de Vinicius; este rascunho foi escrito por
 Claude (Anthropic) a partir das medições do repositório. A ordem e a forma da
@@ -19,35 +19,47 @@ decide: o **portão G2**. Ela fixa quatro benchmarks abertos (2.528 itens de tes
 partição, o motor de inferência, o corretor e a estatística. Depois congelamos tudo por
 hash, com um livro de acessos que permite um acesso ao teste por medida. Medimos as duas
 bases do plano, a **Qwen3-1.7B-Base** e a **Qwen3-8B-Base**, por inteiro. O ΦGen, o modelo
-treinado, não existe: a decisão de treiná-lo está em aberto.
+treinado, não existe: em 2026-12-21, o dono do projeto decidiu não treiná-lo agora (§7).
 
 Três achados saíram das bases, antes de qualquer treino:
 
-1. **Uma sonda de contaminação pré-registrada não se distingue do acaso.** A sonda que
-   mostra o enunciado e 40% da solução e procura 13 fichas idênticas na continuação marca
-   **37% (1,7B) e 49% (8B)** do PHYBench, que supomos fora dos dados das duas bases, e o
-   mesmo ou menos no UGPhysics e no OlympiadBench (1,7B: 37,3% e 36,4%; 8B: 44,5% e 43,2%).
-   No dev, as marcas variam com o tamanho do resto da solução e com o tipo da resposta; com
-   o acerto, não há relação demonstrada. Num placebo entre as duas bases, a regra de
-   "memorização nova" com essa sonda marcaria **16%** do PHYBench, e com a S2 exigindo ≥32
-   fichas, **2%**; o placebo mede só os alarmes falsos. A sonda do enunciado marca 1% no
+1. **Uma sonda de contaminação pré-registrada marca no nulo o mesmo que nos outros
+   benchmarks.** A sonda que mostra o enunciado e 40% da solução e procura 13 fichas
+   idênticas na continuação (a S2) marca **37% (1,7B) e 49% (8B)** do PHYBench, que supomos
+   fora dos dados das duas bases, e o mesmo ou menos no UGPhysics e no OlympiadBench (1,7B:
+   37,3% e 36,4%; 8B: 44,5% e 43,2%). No dev, as marcas variam com o tamanho do resto da
+   solução e com o tipo da resposta, e isso não foi comparado entre os benchmarks; com o
+   acerto, não há relação demonstrada. Num placebo entre as duas bases, a regra de
+   "memorização nova" marcaria **16%** do PHYBench com a lista de 13 fichas (S1 ou S2), e
+   **2%** com a híbrida (S1 com 13 fichas, S2 com trecho ≥32); o placebo mede só os alarmes
+   falsos. A sonda do enunciado marca 1% no
    PHYBench, contra 40–47% no OlympiadBench e 20–52% no SciBench, o que é compatível com
    contaminação herdada nos enunciados, sem demonstrá-la.
-2. **A geração gulosa do `llama-server` não se repete com vários slots.** Com 4 slots,
-   duas rodadas com os mesmos prompts deram gerações diferentes em **42%** das sondas. Com
-   1 slot, servidor novo e a mesma ordem, a rodada refeita deu as **mesmas 785 gerações,
-   ficha a ficha**, numa repetição. A ordem dos pedidos também conta.
+2. **Na RX 7600 (Vulkan, b11159), a geração gulosa do `llama-server` não se repetiu com
+   vários slots.** Com 4 slots, duas rodadas com os mesmos prompts deram gerações diferentes
+   em **42%** das sondas. Com 1 slot, servidor novo e a mesma ordem, a rodada refeita deu as
+   **mesmas 785 gerações, ficha a ficha**, numa repetição. A ordem dos pedidos também conta.
 3. **A régua exige de +11,3 a +12,6 pontos, ou ~+14.** Com as bases medidas, a regra passa
    com 80% de chance a partir de **+11,3 a +12,6** pontos de ganho efetivo no macro de
-   Física, conforme a hipótese sobre onde o ganho cai, se as marcas de memorização nova
-   caírem ao acaso (+12,2 na 1,7B e +12,1 na 8B com o ganho concentrado em 30% dos itens);
-   se caírem 3× mais nos itens que ganham, a partir de **~+14**. A faixa toda fica acima da
-   distância entre as duas bases (~7,9 pontos). Medidos na base, os ganhos dessa ordem no
-   MATH vieram de bases fracas nele; sobre bases com MATH ≥ 36, o MATH subiu de +2,4 a +9,4.
-   Fora do MATH, houve ganhos de +10 ou mais sobre bases fortes, num teste de matemática em
-   chinês, e em química e biologia. A Qwen3 é forte em matemática e fraca nestes testes de
-   Física, e um CPT em literatura científica passou de +10 numa 70B, medido depois de uma
-   destilação: a literatura não diz o que esperar.
+   Física, conforme o cenário: +11,3 e +11,4 com o ganho uniforme nos itens, simulado sem as
+   marcas de memorização nova; +12,2 (1,7B) e +12,6 (8B) com o ganho concentrado em 30% dos
+   itens e as marcas caindo ao acaso (+12,2 e +12,1 sem as marcas). Se as marcas caírem 3×
+   mais nos itens que ganham, a partir de **~+14**, com a lista híbrida. A faixa toda fica
+   acima da distância entre as duas bases (~7,9 pontos). Medidos na base, os ganhos dessa
+   ordem no MATH vieram de bases fracas nele; sobre bases com MATH ≥ 36, um corte nosso, o
+   MATH subiu de +2,4 a +9,4. Fora do MATH, passaram de +10 o MMLU-STEM e um teste de
+   problemas de graduação no Minerva, e o MMLU-STEM da OctoThinker-1B, que parte abaixo do
+   acaso, e o da 3B, em 2 de 4 ramos, todos sobre bases fracas em matemática; um teste de
+   matemática em chinês, sobre bases fortes, em que a outra prova do mesmo exame deu +5,7 e
+   −3,1 (números aproximados); e provas chinesas de química e de biologia, sobre uma base
+   com 16,2 no MATH, num CPT com pares sintéticos de pergunta e resposta. Um CPT em
+   literatura científica passou de +10 numa 70B, medido depois de uma destilação. Na outra
+   direção: o CPT só em arXiv mexeu pouco e com sinal misto, e o corpus do projeto é 93% de
+   artigos; os CPTs em literatura científica medidos na base mexeram de −0,1 a +3,0 em testes
+   de conhecimento; com menos de 1 B fichas, a escala do piloto grátis, o MATH foi de −2,6
+   a +2,0; e a matemática transfere pouco para a Física. As Qwen3 têm notas altas em
+   matemática e baixas nestes testes de Física, sem comparação que diga se são fracas
+   neles. A literatura não diz o que esperar.
 
 ---
 
@@ -148,7 +160,7 @@ da geração da 1,7B nunca mudou:
 1. o parser do verificador e o leitor de jsonl;
 2. o código e os dados do G2.3 entram no congelamento;
 3. o executável e o rótulo da GPU vêm do ambiente, para rodar a 8B no Kaggle;
-4. o código das sondas de contaminação, e a troca da sonda da condição 3 (§4.3).
+4. o código das sondas de contaminação, e a lista híbrida na condição 3 (§4.3).
 
 ## 3. As bases medidas
 
@@ -192,10 +204,13 @@ Duas sondas gulosas, sem exemplos, nos 2.528 itens:
 - **S2:** o modelo recebe o enunciado e os primeiros 40% das fichas da solução, e gera 64.
 
 O item é **suspeito** se alguma sequência de 13 fichas da geração aparece na continuação
-verdadeira. O **PHYBench** é o **nulo**: ele saiu no arXiv em 2025-04-22, três semanas antes do
-relatório da Qwen3, que não dá data de corte. Supondo-o fora dos dados das duas bases, a
-fração de suspeitos nele estima o acaso. Na condição 3 do G2.1, **memorização nova** é um
-sinal no ΦGen num item sem sinal na base.
+verdadeira. O **PHYBench** é o **nulo**: ele saiu no arXiv em 2025-04-22, uma semana antes
+dos pesos da Qwen3 (2025-04-29; o relatório, de 2025-05-14, não dá data de corte). Os
+autores dizem que o conteúdo é original, mas que as questões foram adaptadas de exercícios
+para humanos, alguns de fontes públicas. Supomos que nem o PHYBench nem esses exercícios
+estejam nos dados das duas bases, e isso não foi conferido. Com essa suposição, a fração de
+suspeitos nele estima o acaso, na mistura de tamanhos e de tipos de resposta do PHYBench.
+Na condição 3 do G2.1, **memorização nova** é um sinal no ΦGen num item sem sinal na base.
 
 ### 4.2 O que o dev mostrou
 
@@ -207,10 +222,14 @@ Na 1,7B-base, no dev (UG-dev, OlympiadBench em chinês, `_sol` do SciBench):
 | OlympiadBench-zh (115) | 2 / 102 | 22 / 115 |
 | SciBench `_sol` (33) | 7 / 22 | 26 / 33 |
 
-Lidos 40 casos, os 13-gramas casados da S2 são quase sempre pedaços de LaTeX: em fórmula,
-13 fichas são poucos símbolos. A cópia de trechos do próprio prompt explica pouco (16 dos
-117 suspeitos do UG). No UG, a S2 marca 48% dos itens de resposta EX, 38% dos NV e 30% dos
-outros, e 19%, 41% e 59% por tercil do tamanho do resto da solução.
+Numa leitura minha de um trecho casado por exemplo, nos 40 primeiros exemplos de um arquivo
+de rascunho do dev (34 da S2 e 6 da S1, todos do UG, na ordem do arquivo, sem sorteio), os
+13-gramas casados da S2 eram quase sempre pedaços de LaTeX: 30 dos 34 eram só LaTeX, 3
+misturavam LaTeX e texto, e 1 era texto. Em fórmula, 13 fichas são poucos símbolos. A cópia
+de trechos do próprio prompt explica pouco (16 dos 117 suspeitos do UG). No UG, a S2 marca
+48% dos itens de resposta EX, 38% dos NV e 30% dos outros, pelo rótulo de tipo do UGPhysics
+(pelo tipo efetivo do corretor, 50%, 33% e 7%), e 19%, 41% e 59% por tercil do tamanho do
+resto da solução.
 
 Com o acerto, não há relação demonstrada. São 6 comparações nos itens de dev em comum com
 as rodadas k=1 em que a S2 se aplica (Fisher bilateral, sem correção para múltiplas
@@ -235,7 +254,9 @@ A preocupação era a condição 3. Se as marcas novas caíssem mais nos itens e
 melhorou, a condição 3 tiraria justamente esses itens. Numa simulação da revisão, sem
 script, com ganho verdadeiro de +13 e as marcas 3× mais prováveis nos itens que melhoraram,
 a regra com 13 fichas passaria em 39% das vezes, contra 84% com as marcas ao acaso. A versão
-com script dá números mais duros (§6). Esse viés não foi demonstrado nem descartado.
+com script (§6; DOC-12 item 35), com +13 nominal e a lista de 13 fichas, passa em 7% (1,7B) e
+2% (8B) das vezes com as marcas 3×, e em 93% e 65% com as marcas ao acaso. Esse viés não foi
+demonstrado nem descartado.
 
 ### 4.3 A decisão, antes do teste
 
@@ -246,11 +267,13 @@ pré-registro. A decisão foi do dono, a partir de uma pergunta minha que atribu
 taxas da união S1∪S2, apresentava o 84% → 39% como efeito esperado e não dizia que a
 híbrida afrouxa a condição 3 (DOC-12 item 33).
 
-Depois da revisão, a pergunta foi refeita em 2026-12-21, com os prós e os contras das duas
-listas e o custo de cada uma com as marcas concentradas (§6), e o dono manteve a híbrida
-(DOC-12 item 36). Essa segunda decisão veio depois de ver os agregados do teste das duas
-bases (§4.4 e §4.5). No veredito, a condição 3 sai também com as listas de 13 fichas, e só
-a híbrida decide.
+Depois da revisão, em 2026-12-01 e em 2026-12-19, o dono aprovou voltar à lista de 13
+fichas, nas duas vezes por recomendação minha; nenhuma das duas aprovações chegou a virar
+emenda. Com o custo das marcas concentradas (§6), passei a recomendar a híbrida e perguntei
+de novo em 2026-12-21, com os prós e os contras das duas listas, e o dono ficou com a
+híbrida (DOC-12 item 36). As três decisões vieram depois de ver os agregados do teste das
+duas bases (§4.4 e §4.5). No veredito, a condição 3 sai também com as listas de 13 fichas,
+e só a híbrida decide.
 
 ### 4.4 O teste
 
@@ -267,10 +290,15 @@ a híbrida decide.
 
 As frações da S1 e da S2 são sobre as sondas aplicáveis; as da união e da híbrida, sobre os itens.
 
-- **No nulo, a S2 de 13 fichas não se distingue do acaso.** Ela marca 37% na 1,7B, o mesmo
-  que no UG e no OlympiadBench, e sobe para 49% na 8B, mais do que no UG (44,5%) e no
-  OlympiadBench (43,2%). Se o PHYBench está mesmo fora dos dados das bases, essa subida não
-  é memória; o que a S2 mede não foi isolado.
+- **A S2 de 13 fichas marca no nulo o mesmo que nos outros benchmarks, ou mais.** Ela marca
+  37% na 1,7B, o mesmo que no UG e no OlympiadBench, e sobe para 49% na 8B, mais do que no
+  UG (44,5%) e no OlympiadBench (43,2%). Se o PHYBench está mesmo fora dos dados das bases,
+  essa subida não é memória. A S2 depende do tamanho do resto da solução e do tipo da
+  resposta (§4.2), e isso não foi comparado entre os benchmarks: os números não mostram que
+  as marcas no UG e no OlympiadBench sejam acaso. O que a S2 mede não foi isolado.
+- **A S2 com trecho ≥32 também não separa o nulo.** Ela marca 6% e 4% no PHYBench, contra
+  6,0% e 7,5% no UG e 4,7% e 6,4% no OlympiadBench (1,7B e 8B). Na híbrida, quem separa o
+  nulo é a S1.
 - **A S1 separa o nulo dos outros.** Ela fica em 1% no nulo nas duas bases e é alta onde
   os enunciados circulam: 40–47% no OlympiadBench. No SciBench, feito de problemas de
   livro-texto, vai de 20% para 52%, com 37 casamentos de ≥32 fichas na 8B contra 2 na 1,7B.
@@ -311,23 +339,26 @@ Cada sonda grava também o hash das fichas que mostrou e das que esperava, e o a
 grava o hash do conjunto. A 8B tem de ter sondado exatamente as fichas da 1,7B, porque o
 tokenizer é o mesmo, e a conferência da etapa no Kaggle exige isso. O hash bateu.
 
-## 5. A geração gulosa do `llama-server` só se repete com 1 slot e a mesma ordem
+## 5. Na RX 7600, a geração gulosa do `llama-server` só se repetiu com 1 slot e a mesma ordem
 
 As sondas comparam, item a item, a lista do ΦGen com a da base. Isso pede que a medida se
-repita. Medido no dev da 1,7B (RX 7600, Vulkan, b11159):
+repita. Medido no dev da 1,7B (RX 7600, Vulkan, b11159). Nenhuma linha tem script
+versionado: as comparações saíram de código de rascunho, as três últimas de scripts de
+2026-11-07, e as saídas estão registradas no DOC-12 item 28. A rodada de 4 slots é anterior
+à versão versionada do medidor, que fixa 1 slot:
 
 | Configuração | Gerações iguais | Sinais iguais |
 |---|---|---|
 | 4 slots, duas rodadas com os mesmos prompts | 58% | 774 de 785 |
 | 1 slot, servidor novo, **mesma ordem**, o dev inteiro (uma repetição) | **785 de 785** | 785 de 785 |
 | 1 slot, outra ordem (1 sonda a cada 3) | 234 de 262 | 262 de 262 |
-| 1 slot, ordem inversa | 37 de 40 | — |
-| 1 slot, cada sonda depois de um pedido longo | 33–34 de 40 | — |
+| 1 slot, ordem inversa, sem o cache de prompt em RAM | 37 de 40 | — |
+| 1 slot, cada sonda depois de um pedido longo, com e sem o cache | 33–34 de 40 | — |
 
 - **Com vários slots, o servidor junta no mesmo lote pedidos de slots diferentes**, e a conta
   da geração muda conforme a companhia.
 - **Com 1 slot, o estado que um pedido deixa ainda mexe no arredondamento do seguinte.**
-  Todas as diferenças aparecem depois da 8ª ficha.
+  Nas 40 sondas em que isso foi olhado, nenhuma diferença apareceu antes da 8ª ficha.
 - **Desligar o cache de prompt em RAM não resolve.**
 
 A receita adotada é 1 slot, um pedido por vez, sempre na mesma ordem, a ~2,3× o tempo de 4
@@ -368,34 +399,44 @@ quanto o 1× das marcas ao acaso: onde caem as marcas de um ΦGen ninguém mediu
 | Concentrado, marcas 3× nos itens que ganham, lista de 13 fichas | +15,3 | acima de +14,9 |
 | Uma amostra por item no ΦGen (k=1), concentrado; não é a regra | +13,5 | +13,5 |
 
-- **O que dá para dizer.** Com a regra como está e as marcas ao acaso, ela passa com 80% de
-  chance a partir de +11,3 a +12,6 de ganho efetivo, conforme a hipótese sobre onde o ganho
-  cai; com as marcas 3× nos itens que ganham, a partir de ~+14. Com +10 exato, a regra passa
-  em 0 a 2,7% das vezes, conforme o cenário (1,3% e 0% no concentrado; o pré-registro previa
-  2,5%).
+- **O que dá para dizer.** Com a regra como está, ela passa com 80% de chance a partir de
+  +11,3 a +12,6 de ganho efetivo, conforme o cenário: +11,3 e +11,4 com o ganho uniforme,
+  que foi simulado sem as marcas, e +12,2 e +12,6 com o ganho concentrado e as marcas ao
+  acaso. Como a condição 3 só tira poder, o uniforme com as marcas ficaria em +11,3 e +11,4
+  ou acima; isso não foi simulado. Com as marcas 3× nos itens que ganham e a lista híbrida, a
+  partir de ~+14. Com +10 nominal (de 9,4 a 10,0 de ganho efetivo, conforme o cenário), a
+  regra passa em 0 a 2,7% das vezes (1,3% e 0% no concentrado; o pré-registro previa 2,5%).
 - **O que não dá para dizer: que o pré-registro se confirmou.** Só os cenários com o ganho
   concentrado, adotados depois, caem na faixa declarada (+12,0 a +12,6), e só no ganho
-  efetivo: no nominal, a 8B sai em +12,9. O uniforme fica abaixo: +11,3 e +11,4, com
-  erro-padrão de 0,37–0,41, contra os 0,72–0,92 declarados. E o erro-padrão declarado para a
-  gulosa (1,57–1,83) não se cumpriu: com uma amostra por item no ΦGen, saiu 1,13–1,29, numa
-  conta que deixa a base em avg@k.
+  efetivo. No nominal, que é o ganho verdadeiro do script, a 8B sai em +12,9 sem as marcas e
+  em +13,5 com as marcas ao acaso e a híbrida; a 1,7B, em +12,4 e +12,5. O uniforme fica
+  abaixo: +11,3 e +11,4, com erro-padrão de 0,37–0,41, contra os 0,72–0,92 declarados. E o
+  erro-padrão declarado para a gulosa (1,57–1,83) não se cumpriu: com uma amostra por item
+  no ΦGen, saiu 1,13–1,29, numa conta que deixa a base em avg@k.
 - **A incerteza do ponto de 80%.** Com 150 réplicas, o poder tem erro de Monte Carlo de ~3
   pontos a 80%, o que move o ponto em ~0,1. O ponto sai de interpolação linear numa grade de
-  1 ponto: interpolando no probit, ele muda de 0,03 a 0,22. Diferenças de poucos décimos
-  entre cenários ficam perto dessa incerteza.
-- **A condição 3 com as marcas ao acaso custa pouco** (de nada a +0,1 na 1,7B e +0,5 ponto
-  na 8B, com qualquer das duas listas). É o caso otimista. Com as marcas 3× nos itens que
-  ganham, ela custa ~+1,9 com a lista híbrida, e a de 13 fichas, que marca mais, custa ainda
-  +1,3 na 1,7B e mais de +0,8 na 8B.
+  1 ponto. Interpolando no probit, ele desce em todos os cenários, de 0,005 a 0,23 (no
+  uniforme da 1,7B, o valor depende de como se trata o poder 1,0 em +12): a interpolação
+  linear põe a barra um pouco acima. Diferenças de poucos décimos entre cenários ficam perto
+  dessas incertezas.
+- **O custo da condição 3, medido nas mesmas réplicas.** Os quatro cenários com marcas
+  sorteiam as mesmas réplicas, e nelas a regra sem a condição 3 é a condição 1 (a condição 2
+  passa em todas as réplicas de +8 a +16). Com as marcas ao acaso, a condição 3 custa +0,15
+  (1,7B) e +0,25 (8B) com a lista híbrida, e +0,23 e +0,28 com a de 13 fichas. É o mais
+  favorável dos dois cenários simulados. Com as marcas 3× nos itens que ganham, ela custa
+  +2,0 e +1,7 com a híbrida, e a de 13 fichas, que marca mais, custa ainda +1,3 na 1,7B e
+  mais de +0,8 na 8B. Se as marcas caírem menos nesses itens, custa menos. Nenhum dos dois
+  cenários foi medido.
 - **A amostragem a T=0,6 vale o que custa.** Perto do limiar, uma amostra por item no ΦGen
   aumenta o erro-padrão em ~70% (de 0,73 para 1,21 na 1,7B e de 0,72 para 1,25 na 8B, com
   +12 de ganho).
 
 ## 7. O que isso diz sobre treinar
 
-Para passar com 80% de chance, o ΦGen precisa de +11,3 a +12,6 pontos sobre a própria base,
-ou de ~+14 se as marcas de memorização nova caírem mais nos itens que ganham; com ~+12, a
-1,7B iria de ~6,3 a ~18,3, e a 8B de ~14,1 a ~26. O ΦGen-1,7B teria de superar a 8B-base.
+Para passar com 80% de chance, o ΦGen precisa de +11,3 a +12,6 pontos de ganho efetivo sobre
+a própria base, conforme o cenário, ou de ~+14 se as marcas de memorização nova caírem 3× mais
+nos itens que ganham (com a lista híbrida); com ~+12, a 1,7B iria de ~6,3 a ~18,3, e a 8B de
+~14,1 a ~26. O ΦGen-1,7B teria de superar a 8B-base.
 
 A literatura que achamos (protocolos diferentes, e quase toda de matemática):
 - **Os ganhos de +10 ou mais no MATH vieram de bases com MATH de 1,5 a 35,0 antes**, com
@@ -403,40 +444,71 @@ A literatura que achamos (protocolos diferentes, e quase toda de matemática):
   26 B; Rho-1 sobre a Mistral-7B, +10,6 com 15 B (+19,4 escolhendo as fichas); MathCoder2,
   +23,6 na Mistral-7B e +17,0 na Llama-3-8B com ~58 B; Qwen2-Math-1.5B, +22,7;
   Qwen2.5-Math-1.5B, +14,8. Nas bases de ~1B, nem sempre: a MegaMath-1B ganhou +4,9 com
-  100 B, e o CPT comum na TinyLlama, −0,8 com 15 B.
+  100 B, e o CPT comum na TinyLlama, −0,8 com 15 B; o Rho-1, com a perda só nas fichas que o
+  método escolhe (9 B), levou a mesma TinyLlama a +10,8.
 - **Sobre bases com MATH ≥ 36, o MATH subiu de +2,4 a +9,4** (a DeepSeekMath-7B com o
-  corpus da MathCoder2; a Qwen2 e a Qwen2.5 de 7B e de 72B). Num teste de matemática em
-  chinês, a Qwen2-Math passou de +10 sobre as mesmas bases fortes (GaoKao Math Cloze, +11,0
-  e +17,0).
-- **A Qwen3 é forte em matemática e fraca nestes testes.** As Qwen3 fazem 43,5 (1,7B) e
-  60,8 (8B) no MATH, e ~6,3 e ~14,1 no macro de Física do G2. O padrão da base forte foi
-  medido em bases fortes no próprio teste.
-- **CPT só em arXiv mexeu pouco, com sinal misto:** −1,0 e −1,4 no MATH com 40 B fichas numa
-  7B, mas +6,3 e +9,4 no SAT (DeepSeekMath, cujos autores avisam que não testaram o arXiv
-  misturado a outros dados); −2,6 com 0,38 B na Mistral-7B (MathPile). O arXiv foi boa parte
-  das misturas que deram certo (Minerva, Llemma, DeepSeekMath), sem medida do quanto
-  contribuiu. O corpus que o projeto tem é 93% de artigos (LaTeX do arXiv e o peS2o), mais
-  2,6 B de OpenWebMath.
-- **Com poucas fichas, pouco:** com 0,56 e 0,87 B, +2,0 e +1,6 no MATH (MathPile); no CPT de
-  matemática da Llama-2-7B, o GSM8K do ajuste completo ficou perto da base até 2 B e subiu a
-  partir de 4 B, num experimento só.
+  corpus da MathCoder2; a Qwen2 e a Qwen2.5 de 7B e de 72B). O corte é nosso: a Qwen2.5-1.5B,
+  com 35,0, ganhou +14,8. Fora do MATH, o padrão aparece no Minerva: no MMLU-STEM, a 540B, a
+  mais forte e a que treinou menos (26 B), subiu +5,2, contra +13,6 e +14,8 da 8B e da 62B.
+  Num teste de matemática em chinês, o GaoKao Math Cloze, a Qwen2-Math passou de +10 sobre
+  as mesmas bases da Qwen2 (+11,0 na 7B e +17,0 na 72B); a outra prova do GaoKao deu +5,7 e
+  −3,1, e os outros testes da tabela, fora o MATH, de −3,1 a +6,5. Os números da Qwen2-Math
+  são aproximados: o CPT parte de checkpoints intermediários da Qwen2.
+- **A Qwen3 tem notas altas em matemática e baixas nestes testes.** As Qwen3 fazem 43,5
+  (1,7B) e 60,8 (8B) no MATH, e ~6,3 e ~14,1 no macro de Física do G2. Não medimos outra
+  base no protocolo do G2, e nenhum número daqui se compara aos dos artigos: não sabemos se
+  essas notas são fracas para estes testes, nem se o padrão da base forte, medido em bases
+  fortes no próprio teste, vale aqui.
+- **CPT só em arXiv mexeu pouco, com sinal misto.** Com 40 B fichas só de arXiv numa 7B, o
+  MATH caiu 1,0 e 1,4, e o GSM8K, o MMLU-STEM e o CMATH também caíram; o OCW e o
+  Gaokao-MathQA subiram de +0,4 a +4,5, e o SAT, 2 e 3 questões de 32 (+6,3 e +9,4). Na
+  1,3B, o MATH subiu 0,3 e 0,4, e a maior parte dos outros testes caiu, até −15,6 no
+  Gaokao-MathQA (DeepSeekMath, Tab. 8; os autores avisam que não testaram o arXiv misturado
+  a outros dados). No MathPile, o arXiv sozinho, com 0,38 B, tirou 2,6 do MATH da
+  Mistral-7B. O arXiv foi boa parte das misturas que deram certo (Minerva, Llemma,
+  DeepSeekMath), sem medida do quanto contribuiu. O corpus que o projeto tem é 93% de
+  artigos (LaTeX do arXiv e o peS2o), mais 2,6 B de OpenWebMath.
+- **Com poucas fichas, o MATH mexeu pouco, e o resto mexeu com sinal incerto.** Com 0,56 e
+  0,87 B, o MATH subiu +2,0 e +1,6, e os outros cinco testes de matemática da mesma tabela
+  foram de −4,3 a +9,1 (MathPile, Tab. 4); os autores leem a tabela como melhora geral. No
+  CPT de matemática da Llama-2-7B, o GSM8K do ajuste completo ficou perto da base até 2 B e
+  subiu a partir de 4 B, num experimento só. O aquecimento da LR dura ~0,8 B, e as corridas
+  de até 1 B quase não treinam na LR de pico; o artigo não separa isso do número de fichas.
 - **A matemática transfere pouco para a Física.** No UGPhysics, a Qwen2.5-Math-Instruct fica
-  +0,14 acima da Qwen2.5-Instruct na 7B, e +3,3 na 72B.
+  +0,14 acima da Qwen2.5-Instruct na 7B, e +3,3 na 72B. A OpenMath2, ajustada só em
+  matemática, fica 3,4 abaixo da Llama-3.1-Instruct na 8B e 6,4 abaixo na 70B, mas os pares
+  têm pós-treinos diferentes. São todos modelos de instrução.
 - **Em olimpíada de matemática, a OctoThinker moveu o OlympiadBench de +1,2 a +8,3 pontos**,
   num meio-treino de ~220 B fichas sobre bases Llama fracas em matemática (só a fase de
-  200 B: +6,2 na 8B). No MMLU-STEM, a 1B e a 3B subiram mais de +10.
-- **Em ciência, um CPT em literatura científica rendeu numa 70B, medido depois de uma
-  destilação** (OmniScience: 0,72 no GPQA-Diamond, contra 0,58 da mesma destilação sem o
-  CPT, uma medida por braço); **num CPT de adaptação ao chinês, a Llama-3-SynE subiu +18,4
-  e +25,7** no GaoKao de química e de biologia; e **pares de pergunta e resposta tirados da
-  web renderam muito** (MAmmoTH2-8B: TheoremQA +12,1). O G2 mede a base, sem pós-treino.
+  200 B: +6,2 na 8B). No MMLU-STEM, a 1B, que parte abaixo do acaso (19,90 com quatro
+  alternativas), subiu de +15,7 a +18,7, e parte disso pode ser aprender o formato; a 3B, de
+  +7,7 (só a fase de 200 B) a +11,1; a 8B, de +7,6 a +9,9.
+- **Em ciência, os CPTs em literatura científica medidos na base mexeram pouco** em testes
+  de conhecimento: no AstroLLaMA, a Llama-3-8B foi de −0,1 a +0,3, e a Llama-2-70B subiu
+  +2,1; o SciLitLLM subiu a Qwen2.5-7B de +2,1 a +3,0 por teste. **Os ganhos grandes vieram
+  de outros desenhos.** O OmniScience, um CPT em literatura científica numa 70B, foi medido
+  depois de uma destilação (0,72 no GPQA-Diamond, contra 0,58 da mesma destilação sem o
+  CPT, uma medida por braço). A Llama-3-SynE, num CPT de adaptação ao chinês com 1,5 B fichas
+  de pares sintéticos de pergunta e resposta, subiu +18,4 e +25,7 nas provas chinesas de
+  química e de biologia, e +6,7 no SciEval de Física; os autores dizem que os sintéticos são
+  muito eficazes no raciocínio científico. **Pares de pergunta e resposta tirados da web
+  renderam muito** (MAmmoTH2-8B: TheoremQA +12,1). No OCWCourses do Minerva, 272 problemas de
+  graduação (entre eles química, astronomia, equações diferenciais, dinâmica e relatividade
+  especial), o CPT deu +6,2, +7,0 e +10,5 na 8B, na 62B e na 540B. O G2 mede a base, sem
+  pós-treino.
 
 Não achamos CPT publicado com o antes e o depois nos quatro benchmarks do G2.1, e a
 literatura não permite prever o resultado: os casos mais parecidos apontam para os dois
-lados. O registro de decisão do projeto sobre o treino (o ADR-0006, aceito em 2026-12-21)
-decide não treinar o ΦGen agora, pelos quatro pré-requisitos que não custam GPU e pela
-computação gratuita, que só chega a piloto (a não ser por uma TPU que exige portar o treino
-para JAX); o piloto fica onde a literatura viu pouco.
+lados. Os CPTs em literatura científica medidos na base subiram pouco, e o único com ganho
+grande (OmniScience) foi medido depois de uma destilação. O registro de decisão do projeto
+sobre o treino (o ADR-0006, aceito em 2026-12-21) decide não treinar o ΦGen agora. As
+razões, no §5 dele: as quatro travas que não custam GPU (os pareceres jurídicos, o código da
+varredura de descontaminação, o código de CPT e o corpus que falta); a computação gratuita,
+que só chega a piloto (a não ser pela TPU v5e-8 do Kaggle, que pede a verificação de
+identidade e o porte do treino para JAX, ou pelo TRC, que não é garantido); o piloto, que
+fica onde a literatura viu pouco, com as ressalvas acima; a escala do plano, em que a
+literatura não diz se a barra é alcançada; o corpus, quase todo de artigos, e o CPT só em
+arXiv, a maior parte dele, que deu sinal misto; e o que já existe, que é completo e publicável.
 
 ## 8. Limites
 
@@ -449,31 +521,38 @@ para JAX); o piloto fica onde a literatura viu pouco.
   declaradas e valem nos dois braços.
 - **As sondas olham fichas, não paráfrases.** Uma memória parafraseada passa sem sinal.
 - **O nulo é um benchmark só, de 100 itens.** A hipótese de que o PHYBench não está nos
-  dados das bases vem da data de publicação (2025-04-22, três semanas antes do relatório da
-  Qwen3, que não dá data de corte), não de uma auditoria dos dados, que são privados.
+  dados das bases vem da data de publicação (2025-04-22, uma semana antes dos pesos da
+  Qwen3), não de uma auditoria dos dados, que são privados. E as questões foram adaptadas de
+  exercícios, alguns públicos, que podem estar nos dados.
 - **O placebo da condição 3 é um par de bases**, não um CPT. Ele mostra a ordem de grandeza
   do ruído da regra, não o comportamento de um ΦGen.
-- **A reprodutibilidade do §5 foi medida num motor e numa GPU.** No CUDA do Kaggle, só
-  conferimos que as fichas sondadas eram as mesmas, não que a geração se repete.
+- **A reprodutibilidade do §5 foi medida num motor e numa GPU,** e nenhuma das
+  comparações tem script versionado. No CUDA do Kaggle, só conferimos que as fichas sondadas
+  eram as mesmas, não que a geração se repete.
 - **As sondas não foram validadas contra memorização conhecida.** Sabemos os alarmes falsos
   no nulo, não a sensibilidade.
 - **O poder depende de hipóteses sobre onde caem o ganho e as marcas.** Os 30% e o 3× não
   têm dado por trás, e o cenário e o eixo foram escolhidos depois de ver os primeiros
   resultados.
-- **Algumas contagens saíram de scripts não versionados**, que abriram as listas lacradas
-  para contar totais antes do veredito (§4.6). O contador versionado reproduz as da
-  condição 3; as do dev (§4.2) continuam sem script.
-- **Este rascunho já foi corrigido duas vezes** (DOC-12 itens 33 a 35). A primeira versão
-  trazia leituras não demonstradas e números de literatura escolhidos a favor da
+- **Algumas contagens saíram primeiro de scripts não versionados**, e alguns deles abriram
+  as listas lacradas para contar totais antes do veredito (§4.6). Hoje, os contadores
+  versionados reproduzem as da condição 3 e as do dev (§4.2). Ficam sem script versionado as
+  comparações de reprodutibilidade do §5 e a leitura dos 40 exemplos do §4.2.
+- **Este rascunho já foi corrigido três vezes** (DOC-12 itens 33 a 35 e 37). A primeira
+  versão trazia leituras não demonstradas e números de literatura escolhidos a favor da
   recomendação. A primeira correção ainda subia a barra com um cenário que não é a regra e
-  lia a literatura de forma seletiva, na mesma direção.
+  lia a literatura de forma seletiva, na mesma direção. A segunda ainda tinha erros,
+  agora nas duas direções, que a terceira achou: a faixa da barra e o +12,1 da 8B a baixavam, e a interpolação linear e o "caso
+  otimista" a subiam; na literatura, a maioria ainda favorecia o treino, e algumas omissões
+  favoreciam a opção A; e o relato das decisões da condição 3 omitia as duas aprovações para
+  voltar às 13 fichas.
 
 ## 9. Reprodução
 
 Os itens dos benchmarks, as gerações e as listas de suspeitos ficam fora do git. O resto
 está no repositório:
 - **Protocolo:** `docs/03-evaluation/DOC-12-harness-protocolo-estatistico.md` §3.7, com o histórico
-  completo no §3.7.4 (itens 1–36); `configs/eval/preregistration/g2.yaml`;
+  completo no §3.7.4 (itens 1–37); `configs/eval/preregistration/g2.yaml`;
   `configs/eval/preregistration/g2_congelamento.json`.
 - **Travas e regra:** `src/phifm/eval/g2.py`.
 - **Geração e correção:** `src/phifm/eval/g2_geracao.py`, `g2_prompt.py`, `g2_itens.py`,
@@ -482,6 +561,8 @@ está no repositório:
 - **Sondas:** `src/phifm/eval/g2_sondas.py`, `scripts/medir_g2_sondas.py`.
 - **Poder:** `scripts/poder_g2_1.py`.
 - **Condição 3, contagens:** `scripts/contar_condicao3.py`.
+- **Contagens do dev das sondas (§4.2):** `scripts/contar_sondas_dev.py`.
+- **Os números deste rascunho contra os agregados:** `scripts/conferir_rascunho_g2.py`.
 - **A 8B no Kaggle:** `kaggle/g2_8b_preparo.py`, `kaggle/g2_8b_medida.py`,
   `scripts/publicar_g2_8b.py`, `scripts/trazer_g2_8b.py`.
 
@@ -498,18 +579,23 @@ Todos estão em `data/processed/avaliacao/`:
   `g2_sondas_teste_8B_base.json`.
 - **Poder:** `g2_poder_g2_1.json`.
 - **Condição 3:** `g2_condicao3_contagens.json`.
+- **Dev das sondas, por tipo de resposta, tercil e acerto:** `g2_sondas_dev_contagens.json`.
 
 Os números do dev sobre tipo de resposta, tercil e acerto (§4.2) e as contagens da lista
 híbrida e do placebo (§4.4, §4.5) vieram de contagens automáticas, descritas no DOC-12
-§3.7.4 itens 28, 30 e 31, e corrigidas no item 33. Os scripts do dev não estão versionados;
-as contagens da híbrida e do placebo são reproduzidas pelo contador versionado (item 35).
-A reprodutibilidade (§5) está no item 28, e as retomadas, no livro de acessos
-(`g2_acessos.jsonl`). A simulação de 39% contra 84% (§4.2) é da revisão adversarial descrita
-no item 28, e não tem script; a versão com script está no `scripts/poder_g2_1.py` (item 35).
+§3.7.4 itens 28, 30 e 31, e corrigidas no item 33. Hoje, dois contadores versionados as
+reproduzem: o do dev (item 37) e o da condição 3 (item 35). A reprodutibilidade (§5) está
+no item 28, e as retomadas, no livro de acessos (`g2_acessos.jsonl`). A leitura dos 40
+exemplos (§4.2) está no item 37. A simulação de 39% contra 84% (§4.2) é da revisão
+adversarial descrita no item 28, e não tem script; a versão com script está no
+`scripts/poder_g2_1.py` (item 35). O `scripts/conferir_rascunho_g2.py` recalcula dos
+agregados versionados os números deste rascunho e falha se algum não estiver no texto; ficam
+de fora a literatura, o §5 e o corpus.
 
 ## 11. Citações
 
-Todas foram conferidas na fonte primária, nas páginas do arXiv:
+Todas foram conferidas na fonte primária, nas páginas do arXiv, menos a data dos pesos da
+Qwen3 (2025-04-29), conferida no blog da Qwen:
 - **em 2026-11-18, por mim:** o Qwen3 Technical Report (arXiv 2505.09388: MATH 60,80 na
   8B-Base, Tab. 6, e 43,50 na 1.7B-Base, Tab. 8; 36 T fichas para todos os tamanhos), o
   UGPhysics (2502.00334v4, Tab. 5: 22,69 contra 22,55) e a MathCoder2 (2410.08196, Tab. 2);
@@ -525,6 +611,12 @@ Todas foram conferidas na fonte primária, nas páginas do arXiv:
   um com um verificador), que releu na fonte as citações acima e acrescentou o relatório da
   Qwen2.5 (2412.15115), as datas do PHYBench (2504.16074) e do relatório da Qwen3, e os
   casos que a primeira conferência tinha deixado de fora. Ela corrigiu a leitura do
-  OmniScience (Tab. 3 na v1, Tab. 4 na v4).
+  OmniScience (Tab. 3 na v1, Tab. 4 na v4);
+- **em 2026-12-21, de novo, na revisão deste rascunho** (um revisor de leitura e literatura,
+  com um verificador), que releu na fonte o MathPile, o DeepSeekMath e o SAT do Llemma, a
+  OctoThinker, a Qwen2-Math, o Rho-1, o Minerva (o OCWCourses e o MMLU-STEM), o AstroLLaMA,
+  o SciLitLLM, a Llama-3-SynE (o SciEval e os sintéticos), o UGPhysics (a OpenMath2), o
+  aquecimento da LR em Biderman et al., o PHYBench (de onde vêm as questões) e a data do
+  blog da Qwen3 (2025-04-29, com os pesos).
 
-As conferências de 2026-12-01 e 2026-12-21 corrigiram o §7 (DOC-12 §3.7.4 item 34).
+As conferências de 2026-12-01 e 2026-12-21 corrigiram o §7 (DOC-12 §3.7.4 itens 34 e 37).

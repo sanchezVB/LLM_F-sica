@@ -1,5 +1,5 @@
 {
- "o_que_e": "G2.1: o poder da regra (DOC-12 §3.7.6) recalculado com as bases medidas, sem mudar a regra; ΦGen simulado com ganho uniforme por benchmark sobre a nota medida de cada item da base",
+ "o_que_e": "G2.1: o poder da regra (DOC-12 §3.7.6) recalculado com as bases medidas, sem mudar a regra. O ΦGen é simulado sobre a nota medida de cada item da base, em sete cenários: o ganho uniforme nos itens; o ganho concentrado em 30% deles; o concentrado com as marcas de memorização nova ao acaso, nas taxas do placebo da lista híbrida e da de 13 fichas; as mesmas marcas 3× mais prováveis nos itens que ganham, com cada lista; e uma amostra por item no ΦGen (k=1), concentrado, que a regra não usa. Os quatro cenários com marcas sorteiam as mesmas réplicas; os outros, réplicas diferentes. Nas mesmas réplicas, a regra sem a condição 3 é a condição 1 quando a condição 2 passa em todas, o que se lê no por_ganho",
  "premissas": {
   "ganho": "Δ_b = Δ em cada benchmark (o macro é a média); uniforme nos itens, ou concentrado numa fração sorteada deles (p_i + Δ/fração, teto 1)",
   "fracao_concentrada": 0.3,
@@ -1198,6 +1198,5 @@
    }
   }
  },
- "nota_pontos_de_80": "ganho_efetivo_para_poder_80 derivado do por_ganho já gravado (interpolação no Δ_macro médio que saiu), com scripts/poder_g2_1.pontos_de_80, em 2026-11-18",
- "segundos": 2271
+ "nota_pontos_de_80": "O ganho_efetivo_para_poder_80 é interpolado linearmente no Δ_macro médio que saiu, numa grade de 1 ponto (pontos_de_80); no probit, o ponto desce de 0,005 a 0,23 (DOC-12 §3.7.4 itens 32 e 37). Os cenários com 'simulado_em' trazem a data e os segundos da simulação. Os sem esse campo vêm de execuções anteriores: os quatro de 2026-11-16 (o uniforme, o concentrado, o concentrado com as marcas da híbrida e o k=1), cujo ponto efetivo foi derivado em 2026-11-18 do por_ganho gravado; e os três de 2026-12-21 (as marcas da lista de 13 fichas e as marcas 3×, com as duas listas), com o ponto calculado ao simular, numa execução de 2.271 s nas duas bases"
 }
