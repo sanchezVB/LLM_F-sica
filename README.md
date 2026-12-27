@@ -141,9 +141,11 @@ Detalhamento em [DOC-17A §8](docs/05-governance/DOC-17A-orcamento-gpu-runpod.md
 ### O corpus — 38,96 B tokens, atestados por um hash ✅
 
 ```
-hash raiz  3113f0fed57c44ddb6ffbc955d329fb9c4afd88785162e71d5341e84b4674d84
-35 etapas · 1295 arquivos · 52,40 GB
+hash raiz  72514b57285232b6453164e845bac122c053f1bca31f55de954caee7411a8344
+35 etapas · 1296 arquivos · 52,39 GB
 ```
+
+Raiz reconstruída em 2026-12-25, depois de corrigir as licenças na tabela mestra; o manifesto raiz está versionado em [`data/processed/MANIFESTO-RAIZ.json`](data/processed/MANIFESTO-RAIZ.json).
 
 | fonte | tokens | ambiente de equação |
 |---|---|---|
@@ -167,11 +169,11 @@ parâmetros **capturados na execução**.
 | | Medido | O plano dizia |
 |---|---|---|
 | Registros do arXiv (set `physics`) | **1.595.422** · 0 falhas | 1,2 M |
-| Tamanho em disco | 674 MB · **422 bytes/registro** | 516–686 bytes |
+| Tamanho em disco | 752,6 MB · **472 bytes/registro** | 516–686 bytes |
 | Obras do OpenAlex (snapshot) | **4.613.751** · 137 GB lidos · 0 falhas | — |
 | Casamento com a tabela mestra | **99,1%** (1.581.098) | 98,5% pela chave `locations` |
 | Arestas de citação | **22,7 M+** | "dezenas de milhões" |
-| **Fração redistribuível** | **14,8%** | 25–35% ❌ corrigido no ADR-0001 |
+| **Fração redistribuível** | **14,9%** | 25–35% ❌ corrigido no ADR-0001 |
 
 O S1 custou **~3 GB de disco**, não os ~150 GB orçados: o snapshot de 725 GB é lido por faixa de bytes HTTP, 13 das 189 colunas, e nunca toca o disco. Ver [`openalex_snapshot.py`](src/phifm/corpus/acquire/openalex_snapshot.py).
 

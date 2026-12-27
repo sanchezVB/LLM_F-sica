@@ -35,7 +35,7 @@ Os 105 achados menores **não** passaram por segunda conferência. Estão no ap�
 
 ## 3. O que mudou na v0.6
 
-110 substituições de texto e quatro referências novas; o estado de cada achado está em [`revisao-v0.5-achados.md`](revisao-v0.5-achados.md). Dos 183 achados, 141 estão aplicados, 4 em parte e 38 pendentes. **Aplicado quer dizer que o texto passou a dizer a verdade — em muitos casos, declarando uma limitação. Não quer dizer que a medição que falta foi feita** (§5).
+110 substituições de texto e quatro referências novas; o estado de cada achado está em [`revisao-v0.5-achados.md`](revisao-v0.5-achados.md). Dos 183 achados, 141 estão aplicados, 4 em parte e 38 pendentes na v0.6; na v0.6.1, 142, 4 e 37. **Aplicado quer dizer que o texto passou a dizer a verdade — em muitos casos, declarando uma limitação. Não quer dizer que a medição que falta foi feita** (§5).
 
 Por tema:
 
@@ -115,15 +115,15 @@ Em ordem de retorno por custo. As quatro primeiras não exigem treinar nada.
 
 ## 6. Defeitos fora do artigo
 
-Corrigidos em 2026-10-01, depois deste relatório. O que resta depende dos dados da máquina do corpus, e está em `ESTADO.md`, na linha "Pendências na máquina do corpus".
+Corrigidos em 2026-10-01, depois deste relatório. O que resta depende dos dados da máquina do corpus, e está em `ESTADO.md`, na linha "Pendências na máquina do corpus". Essas pendências foram feitas em 2026-12-23 e 2026-12-25, e o artigo passou à v0.6.1.
 
 | Onde | Defeito | Estado |
 |---|---|---|
 | `ESTADO.md`, `src/phifm/eval/mlm_regiao.py` | `\frac` gravado como form feed + `rac` | Corrigido (`cad11c8`) |
 | `docs/02-models/DOC-07` §2.2, `docs/01-data/DOC-05` §11.1 | Embedding a 16% (e ~24%); o certo é 22,1% e 31,2%, como a docstring de `config.py` já dizia | Corrigido |
-| `src/phifm/core/licensing/registry.py` | Sem regra para `licenses/publicdomain/` (1.660 registros caem em NOASSERTION e contam como não redistribuíveis: 14,8% deveria ser 14,9%); versão ignorada (`by/3.0` rotulado CC-BY-4.0) | Corrigido no código (2026-10-01): versão lida, `CC-PDDC` reconhecida, NC prevalece sobre qualquer outra leitura, e só se afirma identificador quando a string inteira é uma licença (67 testes); `scripts/reaplicar_licencas.py` atualiza a tabela mestra sem reconstruí-la (aplicado na coleta local: 14,77% → 14,88%). **Falta rodar na máquina do corpus** |
-| `scripts/manifesto_corpus.py`, `ETAPAS['isphysics_clf']` | `max_por_classe = 400_000` reconstruído do padrão; o log da execução mostra 300.000 | Corrigido no código, com teste que confere o parâmetro contra o log versionado. **Falta reconstruir a raiz** |
-| `data/processed/MANIFESTO-RAIZ.json` | Não versionado; o hash raiz não aparece no artigo, que oferece a cadeia como atestado | `.gitignore` passou a aceitá-lo. **Falta gerar a raiz nova, versioná-la e citar o hash** |
+| `src/phifm/core/licensing/registry.py` | Sem regra para `licenses/publicdomain/` (1.660 registros caem em NOASSERTION e contam como não redistribuíveis: 14,8% deveria ser 14,9%); versão ignorada (`by/3.0` rotulado CC-BY-4.0) | Corrigido no código (2026-10-01): versão lida, `CC-PDDC` reconhecida, NC prevalece sobre qualquer outra leitura, e só se afirma identificador quando a string inteira é uma licença (67 testes); `scripts/reaplicar_licencas.py` atualiza a tabela mestra sem reconstruí-la (aplicado na coleta local: 14,77% → 14,88%). Aplicado à coleta atestada em 2026-12-23: 14,78% → 14,88% (237.455) |
+| `scripts/manifesto_corpus.py`, `ETAPAS['isphysics_clf']` | `max_por_classe = 400_000` reconstruído do padrão; o log da execução mostra 300.000 | Corrigido no código, com teste que confere o parâmetro contra o log versionado. Raiz reconstruída em 2026-12-25 (`72514b57…`) |
+| `data/processed/MANIFESTO-RAIZ.json` | Não versionado; o hash raiz não aparece no artigo, que oferece a cadeia como atestado | `.gitignore` passou a aceitá-lo. Raiz nova gerada em 2026-12-25, versionada e citada no artigo (§3.7 e Disponibilidade, v0.6.1) |
 | `docs/adr/ADR-0003` §8 | "A soma de três ordens" conta os 0,0558 como terceira desvantagem, e eles são o efeito das outras duas | Corrigido: frase riscada, com a correção ao lado |
 | ADR-0001, DOC-00, DOC-02, DOC-19 | Citam a coleta de 1.595.065 registros; o artigo usa a de 1.595.422 | Corrigido: cada um diz qual coleta cita e qual é a atestada |
 | `SETUP.md`, `requirements.lock` | "414 testes" (são mais de mil); `reportlab` fora do lock e sem menção ao extra `relatorio`, o que quebra dois testes numa instalação limpa | Corrigido: o `SETUP.md` instala o extra, como o CI, e não fixa mais a contagem |

@@ -185,7 +185,7 @@ Decorre naturalmente de §2:
 > corpus de Física abertamente redistribuível — mas a alegação precisa ser
 > feita com o número certo.
 
-> ### 🔧 Duas correções a este bloco (2026-10-01)
+> ### 🔧 Duas correções a este bloco (2026-10-01; aplicadas à coleta atestada em 2026-12-23)
 >
 > **A coleta.** Os números acima são da coleta OAI-PMH concluída em 2026-08-06
 > (1.595.065 registros únicos). A que a cadeia de hashes atesta, e que o artigo
@@ -210,6 +210,13 @@ Decorre naturalmente de §2:
 > partição não mudam; o identificador, que é o que a atribuição cita, muda. Nada
 > entra em `eval_only` nem sai dela. A tabela mestra é atualizada por
 > `scripts/reaplicar_licencas.py`, sem reconstrução.
+>
+> **Aplicado à coleta atestada em 2026-12-23** (1.595.422 registros): mudaram
+> 9.291 registros, o mesmo número e a mesma divisão da coleta de 2026-08-06
+> (4.618 `by/3.0`, 3.013 `by-nc-sa/3.0` e 1.660 `publicdomain`), e a fração
+> redistribuível passou de 14,8% (235.795) a **14,9%** (237.455); a que treina
+> mas não redistribui, de 82,3% (1.312.597) a 82,2% (1.310.937); a de só
+> avaliação ficou em 2,9% (47.030).
 >
 > **Consequência de segunda ordem, e é a boa notícia:** a fatia redistribuível
 > cresce ~15 pontos percentuais a cada quatro anos. O `PhysCorpus-Open`

@@ -1,0 +1,262 @@
+{
+  "hash_raiz": "72514b57285232b6453164e845bac122c053f1bca31f55de954caee7411a8344",
+  "schema_version": "0.1.0",
+  "gerado_em": "2026-12-25T20:44:52.241753Z",
+  "git_sha": "5212e04",
+  "etapas": [
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/openwebmath_fisica/_manifesto_etapa.json",
+      "etapa": "openwebmath_fisica",
+      "manifesto_id": "c8e8392e2e89a38f48852899e672fafdae997d7ee9880394e56a094f7791f7d6",
+      "hash_manifesto": "13944f4ea0b38cb560089cdecdc9346be300e0f6bd3cbecee70681f6ec5d0721"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/pares/_manifesto_etapa.json",
+      "etapa": "pares_citacao",
+      "manifesto_id": "92a6d111919d89c5493b258fced389d1ba77fce992d5a13f8bd6f3ad3962eafb",
+      "hash_manifesto": "a15eb363186e2819bbbb352e7ebaded1643439e6567d9afc9c6d4defcf61d15d"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/pes2o_fisica/_manifesto_etapa.json",
+      "etapa": "pes2o_fisica",
+      "manifesto_id": "2c7236846c2c441f477bcb17f20c0dc1f9d448a78c7c0c32b2e5f1fa88e64794",
+      "hash_manifesto": "047c86c6f1ca19dbc24501ddb4f50361a9d5e06939b3e80455774f7b0e1dad1e"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/redpajama_fisica/_manifesto_etapa.json",
+      "etapa": "redpajama_fisica",
+      "manifesto_id": "7e0d334fe61df1153928b9d2b14c9e2164255f63e69f977326227c42c63c3598",
+      "hash_manifesto": "9b102b4ece75e630c851a25ee25a561ff1795af08559d9cfe8e3e34b7d0a7d4e"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/redpajama_math_cs/_manifesto_etapa.json",
+      "etapa": "redpajama_math_cs",
+      "manifesto_id": "afb1a014d098c155aaab85f97c1263f8737bec20570689728f0a50bb3f229415",
+      "hash_manifesto": "57a77cec582c86073aa92bf5b72cb7da6bee1551cc384e81f02352794d38ef1b"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "data/processed/spine.parquet_manifesto_etapa.json",
+      "etapa": "spine",
+      "manifesto_id": "df3825a213da7c1fb85339cf5f0c26b5e6e5fc1cf7bde7c4779576b4cee7428a",
+      "hash_manifesto": "d2001e3c23ee831b3fed33cb46274dec115af783947c1288031f818610d476c1"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_metadata/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata",
+      "manifesto_id": "ab2e8ee1c3257ecd2f7f8ef5fc3287930004da606ef4da3834f4e81688b1ff2c",
+      "hash_manifesto": "9cc0547104864944b79d0f7055ede982839f1e0e2248f384172a8a75953b851b"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/cs/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_cs",
+      "manifesto_id": "40b40dadd882eab1b08352b35a1c602e56d7929f5de1e6975d7bd2938c31e2e3",
+      "hash_manifesto": "d0dc405b327e0b6b7f3f1325854ac8ba6302c58738c00e31ed68a8cee59593e7"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/econ/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_econ",
+      "manifesto_id": "74b8a2e4b57c751be57fda033cf9e0c44a5f341d5c127e04ee07a763659a1dc8",
+      "hash_manifesto": "cd24173879e0cbda0896062ea8cb102f75541e8b1c9df2ed1d1620ca73eebb5f"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2005/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2005",
+      "manifesto_id": "687bb54f0b71e4bae03412faaf3e5add9a40a06ebd5b716b8032b547d5db4a7a",
+      "hash_manifesto": "73488769605300252690a476817cd26946dc96d216b005e1496e615762db2945"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2006/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2006",
+      "manifesto_id": "e6b8868e0f73695130e5d07394ce27386945c2749b2c4265436a745f70d72469",
+      "hash_manifesto": "8385322e0e1651c01e98206fe79ad8b4ffdcdf9862fc31fbec900a3dbc60d30e"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2007/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2007",
+      "manifesto_id": "28e56fad3de52dbdab217267fc6744bdb6d3e576dd75f137f8092f0dfb7233a7",
+      "hash_manifesto": "6d1d24f52116dcf3849fdc4c0a7798fc3d1f5cab632ebe64fb27faecc1b74aa4"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2008/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2008",
+      "manifesto_id": "42b6743525b0d2ac50fbcfb26d8f268597986ffb5757ef81a4d13dd8455304aa",
+      "hash_manifesto": "cf2a4f170b4ee5d6f58675e6d61a642403ce553ac1626bc13fb84d4dc500db11"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2009/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2009",
+      "manifesto_id": "2311f24b9df9e9e1847783e0bd725a005ce8fc1256f6ecd78ba67956b3b721d1",
+      "hash_manifesto": "62a923da5de00382c8ef4f4d5066e08923b626cfc9359f235f069fe8b140ffa0"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2010/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2010",
+      "manifesto_id": "5b203e12a70622483b7dd8cf309168629e99263f7b897aae1fb430b6f47f111d",
+      "hash_manifesto": "563572b1457414235d2d72837b570221152eadeb38687253eda230f07a5b20dd"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2011/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2011",
+      "manifesto_id": "79e29cd5ae41ba090f8eb2c4837da809194038669ed828a7928a9aa1ac34fa71",
+      "hash_manifesto": "12a963ccc2576bae49a0167f3c05ee7c588e25363defb35f134e8dc56917ee8d"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2012/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2012",
+      "manifesto_id": "d426db7ba2d2e35019d0601a44eec6d1d3f377b80b353b62400aae58cdaa5b78",
+      "hash_manifesto": "95faac758753b3995c4e2d1c00a62eb8d3db846ab2351dcb14c95234bc9b4a3f"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2013/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2013",
+      "manifesto_id": "298187ab8192f671bb7b6adadbc00b7a9ce51295e342585ea43250c07fba6147",
+      "hash_manifesto": "12c38464ef5786c12f5b89e476a934bb0a8a335dd350a125982e492c44fd73ec"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2014/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2014",
+      "manifesto_id": "dfd238f9508bfa52f199799a3e213541cb589e1f6b6a2c7706c14803d6aa8b68",
+      "hash_manifesto": "4b08854594e99ca42014412d77a724db5eb17b5272f1f9f6fc73a01357f98a4f"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2015/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2015",
+      "manifesto_id": "f176949be3e813830c1474091c3cd088a4f4b8847149ae88a42ebf7575bf8f38",
+      "hash_manifesto": "b616db36621681291e7395d3d2ca8a8c6bfacd42e3db768d5bc31f96cf813b06"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2016/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2016",
+      "manifesto_id": "fce4390a9b58d4f6801015dc39b36e3cdf2b61235933adf96c9e4a68ea3b15b9",
+      "hash_manifesto": "535275543b0d17c6dc182eeb9d3a949e91fdd4c1921d1281edfe2d92102b07b8"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2017/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2017",
+      "manifesto_id": "00b821729f8bc0fe95b1ce1a4a5f358f2228078171896071343ad9cfd1a80969",
+      "hash_manifesto": "22ba227a3d23a427909b87f4a2e8afcfb1dc3cdd3a6517d3209a045b51212205"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2018/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2018",
+      "manifesto_id": "eb2ff986def55e1ae60dd4d02a0caafed676765b56e85deb26a8ba808ef114be",
+      "hash_manifesto": "48836afbfb678c0a736ea82abc60ed1f33e7ad88fe2db65b760852cc88688542"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2019/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2019",
+      "manifesto_id": "376ea3f2a354b4bb27b00c76c2014de67f4f90f9ba9c47560654dcde836545de",
+      "hash_manifesto": "f26410c9c370c5e1a51acf079169770440d5a04162ff28e9f3631816fe7def57"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2020/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2020",
+      "manifesto_id": "e61ecd68070d3ffe38e2a933cc193564e2c221a77eb6c91cfce3cb1d41209b10",
+      "hash_manifesto": "98c5e246c9d1314a1524afee03ae45b88d238985fae1a2770a434853ad50b060"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2021/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2021",
+      "manifesto_id": "a1f7ab2b68659ac413f28dfaf1e1091f62c380be7f2f0bf29e8f2e2c689d914d",
+      "hash_manifesto": "c924584faa206365167730a5c181a366efd4559cc152c0cf93c9bf492a0c0a90"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2022/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2022",
+      "manifesto_id": "5ba148e12cf1fc16a3b4674cc4fdcca98402538e842acb8ba5386c92e941561e",
+      "hash_manifesto": "0afff3a04ba920ec188f8624379c754c3d1a94e17ff9d42da519f615153bc847"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2023/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2023",
+      "manifesto_id": "336ea2b801fd9542be0cacd13508f6aac5f9b65db26155910983afd68b3b99de",
+      "hash_manifesto": "eebb96987c35844f2384efb378cd97a99f797a940142127f53a33898f59393aa"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2024/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2024",
+      "manifesto_id": "147aab88841858dedaa2f2157f8ad11567744cde4ee0e726175942c9c24601f3",
+      "hash_manifesto": "018d06bfac6dfb4c2c60df18d87a6b81dd81f3fac1f161c900e620d0add116e6"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2025/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2025",
+      "manifesto_id": "ebf56fe2142b56e07456fd650560bfec58ad376b45594b4acbc18deb77942c7f",
+      "hash_manifesto": "24bf7053a6ee7c77d675cb4ee5703df4f8bf9fec1cb47e806345e2e17f014424"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/math/2026/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_2026",
+      "manifesto_id": "40b69061e500970ea83f72d16e2506e3ba3ea45c02f782174fc91be84775f566",
+      "hash_manifesto": "44c5d4376a0feeb3f35498a058addd144caefadebb539a64cd38c2cc5e06c7cf"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/q_bio/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_q_bio",
+      "manifesto_id": "2690923e1a46ecaeaa104780eb231633e4a53c45627bac5205174dd754d0729a",
+      "hash_manifesto": "93b379651f7336ca1c281c8b3d24fe88f0a41ee66d00e35b2f89cb7f42b17630"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/arxiv_negativos/stat/_manifesto_etapa.json",
+      "etapa": "bruto_arxiv_metadata_stat",
+      "manifesto_id": "2bdd2db5ea0ec5fa45f067e839f6241321c1ab0e68a5e0496815ca2929f9ced0",
+      "hash_manifesto": "b391a171ce775fa77060fb2362b7cc004d496f93b33d055367396b1b31929bed"
+    },
+    {
+      "tipo": "aquisicao",
+      "caminho": "data/raw/openalex_snapshot/_manifesto_etapa.json",
+      "etapa": "bruto_openalex_snapshot",
+      "manifesto_id": "88afbd877a2ed1be936850f0b79e51f1f0563bd530d01bcc68edc02ac4f70fef",
+      "hash_manifesto": "e8546cf411437af4b0473eac1440754f23ccbaa5ec3098e6e610254c9de709df"
+    },
+    {
+      "tipo": "processamento",
+      "caminho": "models/isphysics-clf/_manifesto_etapa.json",
+      "etapa": "isphysics_clf",
+      "manifesto_id": "53a60f43f40b6b62e2cabc972a175e98167df88c987bca4ea7b32031c636f665",
+      "hash_manifesto": "733a0a0552cfd741543658ebaddc79f93db8589dcea45bde3d8cf15da2a95fbe"
+    }
+  ],
+  "bytes_totais": 52392819282,
+  "arquivos_totais": 1296,
+  "fontes_mutaveis": [
+    "arxiv OAI-PMH — `from`/`until` filtram por datestamp, e o datestamp muda quando o autor publica versão nova; uma coleta refeita traz registros que a de hoje não tinha. É a semântica da fonte, não defeito do coletor."
+  ],
+  "fontes_imutaveis": [
+    "open-web-math/open-web-math — revisão fde8ef8d (2023-10-17), anterior à nossa coleta; o coletor agora fixa o sha em vez de usar `main`",
+    "togethercomputer/RedPajama-Data-1T — shards versionados na origem (data.together.xyz/.../v1.0.0/...); índice fixado na revisão 398f9257. Risco residual é DISPONIBILIDADE, não mutabilidade"
+  ]
+}

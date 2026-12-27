@@ -38,7 +38,7 @@ marca única num documento de quarenta páginas não diz quase nada.
 |---|---|---|---|
 | [DOC-00](00-foundations/DOC-00-project-charter.md) | Carta do Projeto, Posicionamento Científico e Roteiro | — | 🟢 Confrontado |
 | [DOC-01](00-foundations/DOC-01-system-architecture.md) | Arquitetura do Sistema e Organização do Repositório | Pipelines 1–2 | 🟡 Não confrontado |
-| [ADR-0001](adr/ADR-0001-decisoes-stage-gate-0.md) | Decisões do Stage-Gate 0 e postura jurídica | — | 🟢 Confrontado — fração redistribuível caiu de 25–35% para **14,8%** |
+| [ADR-0001](adr/ADR-0001-decisoes-stage-gate-0.md) | Decisões do Stage-Gate 0 e postura jurídica | — | 🟢 Confrontado — fração redistribuível caiu de 25–35% para **14,9%** (14,8% antes de corrigir o resolvedor de licenças, em 2026-12-23) |
 
 ### Fase 1 — Dados
 | Doc | Título | Cobre | Status |

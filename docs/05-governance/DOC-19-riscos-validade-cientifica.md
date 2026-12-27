@@ -152,10 +152,10 @@ próprio, um dado de validade.
 |---|---|---|---|---|
 | Papers de Física no arXiv | DOC-00 §4.1 | ~1,2 M | **1.595.065** (coleta de 06/08; 1.595.422 na de 07/08, a atestada) | **+33%** |
 | Tokens do arXiv (texto completo) | DOC-00 §4.1 | 15–25 B | 12–20 B | −20% |
-| Tamanho da tabela mestra em disco | DOC-02 §3.1 | 516–686 B/registro | 422 B/registro | −25% |
+| Tamanho da tabela mestra em disco | DOC-02 §3.1 | 516–686 B/registro | 472 B/registro (479 como construída, antes da regravação de 2026-12-23; *corrigido em 2026-12-27*: os 422 eram a coleta bruta, em MiB lidos como MB) | −21% |
 | `cond-mat` | DOC-02 §2 | ~350 k | 556.487 | **+59%** |
 | `quant-ph` | DOC-02 §2 | ~250 k | 184.046 | **−26%** |
-| Fração redistribuível | ADR-0001 §4 | 25–35% | **14,8%** | **−53%** |
+| Fração redistribuível | ADR-0001 §4 | 25–35% | **14,9%** (14,8% antes de corrigir o resolvedor de licenças, em 2026-12-23) | **−50%** (*corrigido em 2026-12-27*: estava −53%, que não sai do ponto médio de 30%; com 14,8%, −51%) |
 | `PhysCorpus-Open` | ADR-0001 §6 | 8–15 B tokens | 1,5–3,5 B | **−4×** |
 | Snapshot do OpenAlex | DOC-02 §3.1 | ~2 h | 5,6 h | **+180%** |
 | Custo da API do OpenAlex | DOC-02 §3.1 | US$ 0 | US$ 1,83 ou 18 dias | modelo mudou |
@@ -226,7 +226,7 @@ Legenda: ✅ verificado · ❌ falsificado e corrigido · ⚠️ parcial · ⬜ 
 | **Completude do set `physics`** | DOC-02 §2 | ✅ | Cruzado com `cs`+`econ`+`q-bio` (2026-08-13): dos 1.041.652 negativos únicos, **72.919 têm cross-list de Física e exatamente esses 72.919 estão no spine — zero fora**. `math` em coleta |
 | Volumes por arquivo | DOC-02 §2 | ❌→✅ | Erros de −26% a +59%; corrigidos |
 | OpenAlex gratuito | DOC-02 §3.1 | ❌→✅ | API passou a ser cotada |
-| Fração redistribuível | ADR-0001 §4 | ❌→✅ | 25–35% estimado → **14,8%** |
+| Fração redistribuível | ADR-0001 §4 | ❌→✅ | 25–35% estimado → **14,9%** (14,8% antes de corrigir o resolvedor de licenças, em 2026-12-23) |
 | **LaTeXML é a escolha certa** | DOC-03 §2.3 | ⬜ | **Nunca executado.** Exige instalar Perl+LaTeXML |
 | 60–80% dos papers definem macros | DOC-03 §2.2 | ❌ | **82,9%** em 299 papers de Física; 85,8% na amostra toda. Subestimado — e erra para o lado que torna a expansão MAIS necessária |
 | **Cobertura de expansão de macros ≥ 0,92** | DOC-03 §10 | ✅ | **1,000** — de 82.320 ocorrências no corpo, 3 sobrevivem. ⚠️ A métrica do §10 ("expandidas ÷ **definidas**") é frouxa: **69,6% das macros definidas nunca são usadas**, e contá-las dá 1,000 de graça. O número acima é por OCORRÊNCIA |
@@ -254,7 +254,7 @@ Legenda: ✅ verificado · ❌ falsificado e corrigido · ⚠️ parcial · ⬜ 
 | **G1.2** · bate o melhor embedder geral com ≤1/10 params | DOC-00 §5 | ❌ | GTE-large (335M) vence por **0,005** de nDCG@10 e no pareado (p=0,0134). A cláusula de TAMANHO fecha (1/14,8); a métrica não |
 | G1.3 · ΦEnc em classificação/NER | DOC-00 §5 | ⬜ | ΦEnc não existe |
 | G1.4 · ΦOCR ≥ 0,92 | DOC-00 §5 | ⬜ | Adiado: o arXiv fornece fonte LaTeX |
-| G1.5 · corpus reprodutível de um hash de manifesto | DOC-00 §5 | ⚠️ | Manifesto por lote existe e retoma; a reconstrução ponta a ponta nunca foi exercitada de um hash só |
+| G1.5 · corpus reprodutível de um hash de manifesto | DOC-00 §5 | ⚠️ | Raiz `72514b57…` de 2026-12-25, versionada em `data/processed/MANIFESTO-RAIZ.json`, com a verificação profunda OK em 2026-12-27. Reconstruir a partir da raiz foi tentado em 2026-09-11, e duas etapas (`spine` e `pares_citacao`) não se reconstroem (ESTADO §G1.5) (*atualizado em 2026-12-27*) |
 | Classificador de Física ≥ precisão alvo | DOC-02 §6 | ⚠️ | Acurácia **0,954** com 4 domínios; FP **2,4–3,7%** em cada um deles. Em domínio NÃO visto depende da proximidade: `cs` 9,8%, `math` 35,4%. Vale para o arXiv, não para texto de web |
 | `stat` é "negativo fácil" e não ensina fronteira | DOC-02 §6 (harvest) | ✅ | Era palpite; medido em 2026-08-14 e **confirmado**: omitindo `stat`, FP de 2,9% contra 3,0% dentro do domínio — piora de **1,0×**. Minha suspeita do contrário estava errada |
 | `math` é "negativo fácil" | DOC-02 §6 (harvest) | ❌ | Mesmo palpite, resultado oposto: FP de **35,4%** como domínio omitido, 14,6× |

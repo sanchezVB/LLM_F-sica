@@ -1,4 +1,4 @@
-# Estado do projeto — 2026-12-21
+# Estado do projeto — 2026-12-27
 
 Ponto de retomada para migração de máquina. Instalação em [SETUP.md](SETUP.md).
 
@@ -20,7 +20,7 @@ Ponto de retomada para migração de máquina. Instalação em [SETUP.md](SETUP.
 | **Teto do recuperador** | 🟢 **diagnosticado** | os 37% perdidos têm posto **mediano 396** de 88.807, e só **10 consultas** (0,5%) são inalcançáveis pelos dois métodos. É lacuna de modelo. `@100 → @200` vale **+0,098** de teto — cinco dobras de dado |
 | **T1d** · ΦRank retreinado | 🔴 **fechado: dois negativos** | a hipótese da distribuição **não se sustentou** (empate, p=0,50) e o novo NÃO substitui. E a leitura independente: **nenhuma das duas cadeias vence o ΦEmb sozinho** (p=0,14 e p=0,38) — pelo critério pré-registrado, o estágio de reordenação não paga o próprio custo com este recuperador |
 | **T1b2** · a cadeia | 🟢 **o BM25 SAIU da composição** | a regra pré-registrada decidiu; e em 2026-09-10 o ΦRank saiu também (T1e). A fusão RRF parou de somar (empate, p=0,95) e cobrava **0,026 de teto**. O ΦRank fica, com a evidência enfraquecida (p=0,0081 → **p=0,086**) |
-| **G1.5** · corpus por um hash | 🟡 **o hash cobria 55% do corpus** | ⚠️ o peS2o (18,34 GB, 14,60 B tokens) estava FORA da tabela `ETAPAS` desde 2026-08-26, e o raiz atestava 21,79 GB de um corpus de ~40 GB. Nada acusava: o construtor só percorre a lista, e o relatório sai ✅ sobre o que ele conhece. Agora **52,40 GB · 35 etapas · 1.295 arquivos**, raiz `3113f0fe…` (com a fatia `math`+`cs` de 2026-09-12 dentro). Guarda nova: toda fonte de `filtrar_hf.FONTES` tem de ter entrada em `ETAPAS`, código contra código |
+| **G1.5** · corpus por um hash | 🟡 **o hash cobria 55% do corpus** | ⚠️ o peS2o (18,34 GB, 14,60 B tokens) estava FORA da tabela `ETAPAS` desde 2026-08-26, e o raiz atestava 21,79 GB de um corpus de ~40 GB. Nada acusava: o construtor só percorre a lista, e o relatório sai ✅ sobre o que ele conhece. Agora **52,39 GB · 35 etapas · 1.296 arquivos**, raiz `72514b57…`, reconstruída em 2026-12-25 com as licenças corrigidas na tabela mestra (a anterior, `3113f0fe…`, de 2026-09-12, já tinha a fatia `math`+`cs` dentro). Guarda nova: toda fonte de `filtrar_hf.FONTES` tem de ter entrada em `ETAPAS`, código contra código |
 | **G1.5** · parâmetros capturados | 🟡 **os 5 scripts capturam; os artefatos são de antes** | `build_spine`, `build_pairs`, `train_classifier`, `coletar_redpajama` e `filtrar_hf` gravam o próprio manifesto ao terminar, com os argumentos da execução. ⚠️ E o `coletar_redpajama` tinha um elo SOLTO: capturava desde o começo e montava `Entrada(caminho=…)` **sem `manifesto_id`** — parecia bem atestado e a proveniência terminava na primeira aresta. `entrada_de()` centraliza a busca do id nas três formas do repositório |
 | **Pares de citação** · reprodutibilidade | 🔴 **reexecutar troca a RÉGUA do G1** | o embaralhamento mudou depois de 2026-08-07 (`sample(shuffle)` → `sort` por hash, em `c9b7b8d`), então o teto de 8 por âncora escolhe outras arestas. Reexecutado e medido: `pares_validacao` sai com **2,1% das âncoras antigas** — é outro benchmark. Todo número do G1 (nDCG 0,6223, T1a, T1b2, T1c, T1d, T1e) e o dataset T1a publicado no Kaggle foram medidos contra o arquivo atual. **Restaurado byte a byte**; a etapa fica `parametros_reconstruidos=True` de propósito |
 | **Tabela mestra** · reprodutibilidade | 🔴 **a entrada não existe mais** | `data/raw/openalex_works` — quem traz `n_references` e `cited_by_count` — sumiu depois de 2026-08-07. Reexecutar `build_spine` gravou **nulo por cima de 14.052.319 referências**, com relatório completo e **saída 0**; só não se perdeu o grafo que sustenta os 6,7 M de pares porque havia backup. Guardas: `recusar_regressao` roda ANTES de `build`, e `entrada_de` passa a distinguir "caminho AUSENTE" de "sem manifesto". ⚠️ **Um manifesto capturado de uma execução ruim é pior que um reconstruído** — tem mais credibilidade e nada o contradiz |
@@ -63,8 +63,8 @@ Falta:
 | **ΦEnc** · duas GPUs | 🟢 **pronto, e o Kaggle SEMPRE deu duas T4** | `torchrun --nproc_per_node 2` com os mesmos argumentos: mesmos dados e máscaras, pesos a < 10⁻⁵ (teste) e 1,2×10⁻⁷ (script, 48 M). ⚠️ A máscara passou a sair de `(semente, micro-passo)`. ✅ Conferido pelo dono: os notebooks estão em **"GPU T4 x2"**, então todo run até hoje usou **uma de duas** placas. **Vazão medida em 2026-09-19**: mediana de **15,2–15,9 mil tok/s** no ModernBERT-base (150 M), contexto 1.024, contra 15,6 mil projetados |
 | **PB-Formula** · MEDIDO e revisto | 🟢 **a premissa do §6.3 cai; especificação revista ACEITA em 2026-09-23** | no estrato que exige variação notacional, o ΦEmb do sistema faz recall@10 **0,9550** contra **0,9300** do BM25 (+0,0250 [0,0115; 0,039]) e recall@1 **0,8595** contra 0,7115. O denso NÃO perde casamento simbólico aqui. ⚠️ A primeira execução foi ANULADA: cada modelo pegou um pool diferente (ver a seção) |
 | **Versões** · `transformers` 5.0 local | 🟢 **TROCADO em 2026-09-23** | a `.venv-treino` agora é a de `transformers` 5.0.0, a mesma do Kaggle e do Colab, fixada no `SETUP.md`. A anterior (4.48.3) ficou em `.venv-treino-tf4` até 2026-09-25, quando foi apagada. Medido antes de trocar: embeddings bit a bit iguais (ModernBERT, MiniLM, GTE; CPU e DirectML), e toda a medição da semana de 2026-09-22 já rodou na nova |
-| **Artigo do programa** | 🟡 **v0.6** (2026-10-01) · revisado | **Revisão independente da v0.5**: 183 achados de 12 revisores, 110 correções aplicadas ao texto (pré-tokenização A×E não isola as regras de LaTeX; checkpoint escolhido em metade do conjunto do veredito; a base all-MiniLM-L6-v2 já viu pares de citação do S2ORC; T1h/T1i e o encerramento da busca incorporados). Faltam medições que só a máquina do corpus faz — ver `docs/papers/revisao-v0.5.md` §5. Conteúdo vindo da v0.5: §4.9.3 (pré-treino continuado a 150 M), §4.10 (recuperação por equação, o PB-Formula), §5.4 nova (mecanismos que dependem da variável sob teste: o detector, o exportador, a ressalva herdada) e a oitava ocorrência de amostragem. Tabelas 1–24, corrigida a Tabela 20 duplicada da v0.4. A conclusão sobre o encoder do sistema espera o T1g. `docs/papers/rascunho-artigo-recuperacao-fisica.md` |
-| **Pendências na máquina do corpus** · da revisão de 2026-10-01 | 🟡 **4 passos, nesta ordem** | **(1)** `git pull` e `python scripts/reaplicar_licencas.py` — mostra o plano; nesta máquina (coleta de 06/08) foram 9.291 registros: 7.631 rótulos de versão (`by/3.0` e `by-nc-sa/3.0` saíam como 4.0) e 1.660 `licenses/publicdomain/` de `train_only` para `train_open`. Conferido o plano, repetir com `--gravar` (16 s aqui; troca só `spdx_id` e `partition`, recusa tirar registro de `eval_only`). **(2)** `scripts/manifesto_corpus.py --construir`: a raiz muda por dois motivos — a tabela mestra e o manifesto do classificador, que declarava `max_por_classe = 400_000` e o log da execução diz 300.000. **(3)** `git add data/processed/MANIFESTO-RAIZ.json` (o `.gitignore` agora deixa) e trocar o hash `3113f0fe…` no README, aqui e no artigo (§3.7 e Disponibilidade). **(4)** Recontar a fração redistribuível da Tabela 1 do artigo no índice atestado (14,8% → ~14,9%) e alinhar a §4.1. As 14 medições do artigo estão em `docs/papers/revisao-v0.5.md` §5. |
+| **Artigo do programa** | 🟡 **v0.6.1** (2026-12-27: raiz nova da cadeia, fração redistribuível recontada e o tamanho do índice na Tabela 1; a v0.6 é de 2026-10-01) · revisado | **Revisão independente da v0.5**: 183 achados de 12 revisores, 110 correções aplicadas ao texto (pré-tokenização A×E não isola as regras de LaTeX; checkpoint escolhido em metade do conjunto do veredito; a base all-MiniLM-L6-v2 já viu pares de citação do S2ORC; T1h/T1i e o encerramento da busca incorporados). Faltam medições que só a máquina do corpus faz — ver `docs/papers/revisao-v0.5.md` §5. Conteúdo vindo da v0.5: §4.9.3 (pré-treino continuado a 150 M), §4.10 (recuperação por equação, o PB-Formula), §5.4 nova (mecanismos que dependem da variável sob teste: o detector, o exportador, a ressalva herdada) e a oitava ocorrência de amostragem. Tabelas 1–24, corrigida a Tabela 20 duplicada da v0.4. A conclusão sobre o encoder do sistema incorpora o T1g (empate; o sistema fica). `docs/papers/rascunho-artigo-recuperacao-fisica.md` |
+| **Pendências na máquina do corpus** · da revisão de 2026-10-01 | ✅ **feitas em 2026-12-23 e 2026-12-25** | **(1)** O plano de `scripts/reaplicar_licencas.py` deu os 9.291 registros previstos: 4.618 `by/3.0` e 3.013 `by-nc-sa/3.0` com a versão certa no identificador, e 1.660 `licenses/publicdomain/` de `train_only` para `train_open`. Aplicado com `--gravar` em 2026-12-23, com a tabela antiga copiada em `data/processed/spine.antes-licencas-2026-12-23.parquet`; refeito, o plano diz "nada a fazer". A tabela regravada (zstd) tem 752,6 MB em vez de 764,5 MB; conferida coluna a coluna contra a cópia, as outras 25 colunas e a ordem dos registros não mudaram, e só as 9.291 linhas mudaram de rótulo. **(2)** Raiz reconstruída em 2026-12-25: `72514b57…`, 35 etapas, 1.296 arquivos, 52,39 GB, commit `5212e04` com a árvore limpa. As 28 coletas brutas têm os mesmos bytes; mudaram a tabela mestra, o manifesto do classificador (`max_por_classe` 300.000) e, por eles, as entradas das etapas seguintes. Todo manifesto reconstruído leva o commit da construção, então os das 28 coletas brutas mudaram de id com os mesmos bytes (`4f280c2` → `5212e04`); só o de `redpajama_math_cs`, capturado na execução, ficou igual. Comparados os índices de arquivos, 32 das 33 etapas com cópia de 2026-09-12 têm os mesmos arquivos, byte a byte, e o peS2o só ganhou um; a tabela mestra e o classificador, sem cópia do manifesto antigo, conferem em tamanho. A limpeza de 7,8 GB de 2026-09-25 não tirou nada do corpus atestado. As colunas de licença foram regravadas por `scripts/reaplicar_licencas.py`, que aplica o mesmo resolvedor que o `build_spine.py` usa em `5212e04`; o manifesto da etapa registra só a construção, e registrar a regravação em `ETAPAS['spine']` fica para a próxima reconstrução, porque mexer em `ETAPAS` muda a raiz. O arquivo a mais é `veredictos_revisao_backup_2026-09-23.json`, cópia dos veredictos da revisão da amostra do filtro do peS2o, gravada na pasta da etapa depois da raiz anterior; a etapa indexa tudo o que está na pasta, como já indexava a `revisao.html` e as amostras dessa revisão. A primeira reconstrução, de 2026-12-23, saiu com o commit `5212e04-sujo`, porque o `MANIFESTO-RAIZ.json` antigo estava fora do git, e foi refeita (uma tentativa limpa no mesmo dia parou com o desligamento do PC); a raiz antiga e a primeira reconstrução ficaram em `data/processed/_manifestos_antes_2026-12-23/`. **(3)** `data/processed/MANIFESTO-RAIZ.json` versionado, e o hash trocado no README, aqui e no artigo de recuperação (§3.7 e Disponibilidade, onde ele ainda não estava). **(4)** Fração redistribuível no índice atestado: 14,78% (235.795) → 14,88% (237.455), e nenhum registro ficou com a licença não reconhecida; as frações por época citadas no artigo não mudam. Tabela 1 e §4.1 alinhadas (a linha do tamanho em disco passou a dar o índice, 752,6 MB e 472 bytes/registro; os 674 MB eram a coleta bruta em MiB), e o artigo passou à v0.6.1. **(5)** Verificação profunda da raiz nova em 2026-12-27: OK, com os 1.296 arquivos das 35 etapas relidos e re-hasheados. As medições que faltam ao artigo continuam em `docs/papers/revisao-v0.5.md` §5. |
 | **§11.2** · o instrumento | 🟢 **bits por byte, e a acurácia saiu** | acurácia de MLM **não compara vocabulários**: quem parte em pedaços menores acerta mais sem ser melhor, e o viés aponta CONTRA a hipótese. Confirmado num ensaio real — E marcou acurácia maior (0,0237 contra 0,0195) e bits/byte pior (2,890 contra 2,761). `phifm.eval.bits_por_byte`, fumaça com o mesmo modelo contra si mesmo: Δ 0,00000 |
 | **Proxy de fertilidade** | 🟢 **erra por 3×, medido** | E gasta **13,6%** mais tokens por documento no corpus de treino real, não os 37,7% da razão de fertilidade. A §11.1 mediu **resumos**, onde a matemática é *inline* e curta. E a §11.1-medido declarava a §8 "vindicada pelo teste que o §11.2 estipulou" — o §11.2 estipulou TREINAR MODELOS; corrigido |
 | **Teto de sessão** no laço | 🟢 **`horas_estimadas` existia e NINGUÉM a chamava** | o laço sabia projetar o custo e nunca fazia nada com a projeção. Dimensionar por FLOPs é supor MFU, e a 48 M isso é frouxo: 15% contra 25% é **8,9 h contra 5,9 h**, os dois lados de uma sessão de 9 h. `--limite-horas` compara com a vazão MEDIDA e aborta na SEGUNDA janela de log (a primeira carrega autotune do cuDNN). Custa ~2 min em vez de 9 h |
@@ -3666,13 +3666,15 @@ medidas planas.
 
 ## G1.5 — o corpus por um hash, e o que ele prova
 
-    hash raiz  3113f0fed57c44ddb6ffbc955d329fb9c4afd88785162e71d5341e84b4674d84
-    35 etapas · 1295 arquivos · 52,40 GB
+    hash raiz  72514b57285232b6453164e845bac122c053f1bca31f55de954caee7411a8344
+    35 etapas · 1296 arquivos · 52,39 GB
+
+Reconstruída em 2026-12-25: a tabela mestra com as licenças corrigidas, o `max_por_classe` do classificador conferido contra o log (300.000) e uma cópia de veredictos de revisão que entrou na pasta do peS2o depois de 2026-09-12. Como todo manifesto reconstruído leva o commit da construção (`5212e04`; antes `4f280c2`), os ids mudam mesmo com os mesmos bytes; comparados os índices de arquivos, 32 das 33 etapas com cópia são as de 2026-09-12 byte a byte, e o peS2o só ganhou um arquivo. A raiz de 2026-09-12 era `3113f0fe…4d84`, com 1.295 arquivos e 52,40 GB. O manifesto raiz agora está versionado em `data/processed/MANIFESTO-RAIZ.json`, e a verificação profunda dela passou em 2026-12-27.
 
 ⚠️ **`redpajama_math_cs` é a PRIMEIRA etapa com os parâmetros capturados na
 execução** — o construtor a preservou em vez de sobrescrever, e o log diz
-"manifesto CAPTURADO na execução, preservado". As outras cinco seguem
-`parametros_reconstruidos=true`, duas delas de propósito (ver abaixo).
+"manifesto CAPTURADO na execução, preservado". As outras seis seguem
+`parametros_reconstruidos=true` (*corrigido em 2026-12-27*: dizia cinco), duas delas de propósito (ver abaixo).
 
 ### ⚠️ O hash anterior cobria 55% do corpus (achado em 2026-09-11)
 
@@ -3701,6 +3703,8 @@ depender de `data/processed/` existir. Teria pego isto em 2026-08-26.
 | redpajama_fisica | 12,56 | 46 | 835.379 |
 | openwebmath_fisica | 3,57 | 47 | 860.521 |
 | **pes2o_fisica** | **18,34** | **282** | **5.526.331** |
+
+Raiz de 2026-09-12. Na de 2026-12-25, a tabela mestra tem 0,75 GB (regravada em zstd com as licenças corrigidas) e o peS2o, 283 arquivos (uma cópia de veredictos de revisão entrou na pasta).
 
 ### ⚠️ Duas etapas NÃO se reconstroem, e as duas foram descobertas tentando
 
@@ -3737,7 +3741,7 @@ PYTHONPATH=src .venv/Scripts/python.exe scripts/manifesto_corpus.py --verificar 
 
 Cadeia de Merkle em três níveis: o hash raiz cobre o hash de cada manifesto de
 etapa, que cobre o BLAKE3 de cada arquivo. Verificação **rasa** custa
-milissegundos e pega manifesto mexido; **profunda** relê os 21,79 GB e é a única
+milissegundos e pega manifesto mexido; **profunda** relê todos os arquivos da cadeia (52,39 GB na raiz de 2026-12-25) e é a única
 que pega parquet mexido. A distinção está declarada porque chamar o resultado da
 rasa de "corpus verificado" seria ausência de erro lida como sucesso.
 
@@ -3817,7 +3821,7 @@ removida pela dedup exata.
 | OpenAlex snapshot | em curso | ~5,8 h medidos, ver abaixo |
 
 A previsão de tamanho do DOC-02 §3.1 se confirmou: **422 bytes/registro** em
-parquet zstd, contra os 516–686 previstos, e 674 MB contra "~700 MB no total".
+parquet zstd, contra os 516–686 previstos, e 674 MB contra "~700 MB no total" (*corrigido em 2026-12-27*: em MB decimais, a coleta bruta tem 705,9 MB e 442 bytes/registro; os 674 correspondem aos 673,2 MiB, e os 422 saíram de MiB lidos como MB. A tabela mestra atestada tem 479 bytes/registro, 472 depois de regravada em 2026-12-23).
 A tabela mestra cabe folgado em disco comum, como o documento afirmava — e o número
 de registros ficou em 1,59 M, entre o 1,2 M estimado para o set `physics` e o
 2,7 M do acervo inteiro.
@@ -4381,14 +4385,14 @@ PYTHONPATH=src .venv/Scripts/python.exe scripts/build_spine.py \
 |---|---|
 | Registros únicos | **1.595.422** · 0,0% de duplicação por retomada |
 | Revisados por pares | 740.823 (46,4%) |
-| **Redistribuível** (`train_open`) | **235.795 (14,8%)** — dimensiona o `PhysCorpus-Open` |
+| **Redistribuível** (`train_open`) | **235.795 (14,8%)** — dimensiona o `PhysCorpus-Open`; com o resolvedor de licenças corrigido e reaplicado em 2026-12-23, 237.455 (14,9%) |
 | OpenAlex casado | 257.321, com a coleta em curso |
 
 A fração publicável depende fortemente da época, confirmando o ADR-0001 §4:
 **0,0% aberto até 2004**, 36,2% em 2020–2024, **48,8% em 2025–2029**.
 
 Previsão de tamanho do DOC-02 §3.1 confirmada: **422 bytes/registro** brutos
-contra 516–686 previstos.
+contra 516–686 previstos (*corrigido em 2026-12-27*: são 442 bytes/registro brutos em MB decimais; os 422 saíram de MiB lidos como MB).
 
 ## Onde está cada coisa
 

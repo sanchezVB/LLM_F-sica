@@ -246,7 +246,7 @@ Apêndice de [`revisao-v0.5.md`](revisao-v0.5.md). Gerado a partir das saídas d
 
 **Correção proposta.** "O manifesto de cada etapa registra os hashes BLAKE3 dos arquivos de saída, os identificadores dos manifestos de entrada, os parâmetros e um identificador de commit. No código atual a etapa o grava ao terminar; para os artefatos deste trabalho, executados antes disso, os manifestos foram escritos pelo construtor da cadeia, com parâmetros reconstruídos a partir do código e o commit da construção — só a fatia de matemática e ciência da computação tem parâmetros capturados na execução (Seção 6)." Corrigir max_por_classe para 300.000 em ETAPAS e reconstruir a raiz.
 
-### L124 · maior · falta controle ou limitação · em parte
+### L124 · maior · falta controle ou limitação · em parte; o resto na v0.6.1 (2026-12-27), menos os manifestos de etapa, que ficam com os dados
 
 > A cadeia atual cobre 52,40 GB em 35 etapas e 1.295 arquivos
 
@@ -376,7 +376,7 @@ Apêndice de [`revisao-v0.5.md`](revisao-v0.5.md). Gerado a partir das saídas d
 
 **Correção proposta.** Reportar duas grandezas medidas no instantâneo completo: "Referências listadas nas obras casadas | N₁" e "Arestas resolvidas dentro do índice (arXiv→arXiv) | N₂", de que saem os 6.697.651 pares após o teto de 8 por âncora. N₁ e N₂ precisam ser regerados na máquina do corpus.
 
-### L154 · menor · número não confere · pendente
+### L154 · menor · número não confere · aplicado; na v0.6.1 (2026-12-27), antes pendente
 
 > | Fração redistribuível | 14,8% (235.795) | 25–35% |
 
@@ -396,7 +396,7 @@ Apêndice de [`revisao-v0.5.md`](revisao-v0.5.md). Gerado a partir das saídas d
 
 **Correção proposta.** "Ela depende da data de submissão, e a dependência é um degrau: 0,0% até 2007, entre 1% e 4% de 2008 a 2019, e um salto de cerca de 5% para cerca de 25% entre 9 e 10 de novembro de 2020, seguido de crescimento lento até 48–49% em 2025–2026. Um salto de um dia não é mudança de comportamento dos autores; é compatível com uma alteração nas opções de licença do formulário de submissão do arXiv, hipótese que este trabalho não verificou." (ou verificá-la e citar a fonte)
 
-### L156 · menor · afirma mais que a evidência · aplicado
+### L156 · menor · afirma mais que a evidência · aplicado; a linha do tamanho, na v0.6.1 (2026-12-27), passou a dar o índice
 
 > A fração redistribuível é a única estimativa de planejamento refutada
 
@@ -448,8 +448,8 @@ Apêndice de [`revisao-v0.5.md`](revisao-v0.5.md). Gerado a partir das saídas d
 
 ### Não verificável nesta máquina
 
-- Cadeia de hashes (52,40 GB, 35 etapas, 1.295 arquivos, raiz 3113f0fe…): data/processed/MANIFESTO-RAIZ.json e os _manifesto_etapa.json não são versionados nem estão nesta máquina. É preciso rodar `scripts/manifesto_corpus.py --verificar --profundo` na máquina do corpus e versionar o manifesto raiz. Conferir também se a raiz continua válida depois da limpeza de 7,8 GB de 2026-09-25 (commit e1577f3).
-- Instantâneo de 1.595.422 registros (235.795 redistribuíveis; 740.823 com journal-ref): aqui só existe o instantâneo de 1.595.065. É preciso o spine.parquet da máquina do corpus.
+- Cadeia de hashes (52,40 GB, 35 etapas, 1.295 arquivos, raiz 3113f0fe…): data/processed/MANIFESTO-RAIZ.json e os _manifesto_etapa.json não são versionados nem estão nesta máquina. É preciso rodar `scripts/manifesto_corpus.py --verificar --profundo` na máquina do corpus e versionar o manifesto raiz. Conferir também se a raiz continua válida depois da limpeza de 7,8 GB de 2026-09-25 (commit e1577f3). *Feito em 2026-12-27, na máquina do corpus:* a raiz nova (`72514b57…`) está versionada e passou na verificação profunda, e 32 das 33 etapas com cópia de 2026-09-12 têm os mesmos arquivos, byte a byte; a limpeza não tirou nada do corpus atestado.
+- Instantâneo de 1.595.422 registros (235.795 redistribuíveis; 740.823 com journal-ref): aqui só existe o instantâneo de 1.595.065. É preciso o spine.parquet da máquina do corpus. *Feito em 2026-12-27:* o spine.parquet atestado tem 1.595.422 linhas, 740.823 com journal-ref e 235.795 redistribuíveis antes da correção do resolvedor (237.455 depois).
 - Taxa de casamento de 99,1% (1.581.098) e as 4.613.751 obras: exigem os fragmentos de data/raw/openalex_snapshot. Falta também esclarecer qual fonte do OpenAlex alimentou o índice atestado: manifesto_corpus.py diz a API (openalex_works), ESTADO.md mostra o comando com o instantâneo, e o índice atestado tinha 14.052.319 referências.
 - As 189 colunas do instantâneo do OpenAlex: exigem o esquema do parquet de origem.
 - 72.919 de 72.919: exige data/raw/arxiv_negativos (cs, econ, q-bio, math).
