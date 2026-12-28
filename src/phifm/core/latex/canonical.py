@@ -160,17 +160,30 @@ def _remover_espacos(s: str) -> str:
     macro — `\\pi x` sem ele vira `\\pix`, macro distinta e inexistente.
 
     Regra: o espaço só sobrevive entre `\\nome` e uma letra.
+
+    Linear no comprimento. "Termina em nome de macro" é `_FIM_DE_MACRO.search(s[:início])`:
+    o texto antes do espaço acaba em `\\` seguido de ≥1 letra ASCII. A versão anterior
+    copiava esse prefixo e rodava a regex nele A CADA espaço, o que é quadrático — 1 s num
+    segmento de 178 mil caracteres, e um `$` de preço mal pareado faz de um documento
+    inteiro um segmento (varredura de descontaminação, 2026-12-27). Aqui se volta só pelas
+    letras que antecedem o espaço, e cada letra é visitada no máximo uma vez. A saída é a
+    MESMA, caractere a caractere: o `$` da regex também casaria antes de um `\\n` final,
+    mas o caractere antes de um espaço nunca é espaço, porque o `\\s+` é guloso. A prova é
+    o teste de propriedade em `tests/regression/test_canonical_remover_espacos.py`, contra
+    a implementação anterior copiada literalmente.
     """
     partes: list[str] = []
     i = 0
     for m in _ESPACOS.finditer(s):
-        partes.append(s[i:m.start()])
-        precisa = bool(_FIM_DE_MACRO.search(s[: m.start()])) and bool(
-            s[m.end():m.end() + 1].isalpha()
-        )
-        if precisa:
-            partes.append(" ")
-        i = m.end()
+        inicio, fim = m.span()
+        partes.append(s[i:inicio])
+        if s[fim:fim + 1].isalpha():
+            j = inicio
+            while j > 0 and ("a" <= s[j - 1] <= "z" or "A" <= s[j - 1] <= "Z"):
+                j -= 1
+            if 0 < j < inicio and s[j - 1] == "\\":
+                partes.append(" ")
+        i = fim
     partes.append(s[i:])
     return "".join(partes)
 _ALINHAMENTO = re.compile(r"(?<!\\)&")

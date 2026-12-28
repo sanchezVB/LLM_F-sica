@@ -1,0 +1,80 @@
+{
+  "status": "proposta, não aprovada",
+  "_nota": "Piloto da opção B do ADR-0006 (CPT da Qwen3-1.7B-Base no Kaggle, 2×T4). O ADR-0006 aceitou a opção A em 2026-12-21: não treinar agora. Esta configuração existe para o código ter um exemplo completo e para a decisão futura partir de números escritos; scripts/treinar_cpt.py só a roda com --aceitar-proposta.",
+  "_referencias": [
+    "DOC-08 §5.2 (receita: re-aquecimento + cosseno até 10% do pico, pico 3e-5)",
+    "DOC-08 §6.1 (picos), §7.1 (checkpoint), §7.2 (fluxo sem estado), §9 (observação)",
+    "ADR-0006 §2.3 (2×T4: Adam de 8 bits, FSDP e checkpoint de ativações; piloto até ~0,5–1 B fichas)",
+    "DOC-06 §2.3 (mistura proposta, de onde vêm os pesos provisórios)",
+    "DOC-12 §3.7.5 (tokenizer idêntico ao da base) e §3.7.9 B (descontaminação)"
+  ],
+  "modelo_base": "models/base/Qwen3-1.7B-Base",
+  "dados": {
+    "raiz": "data/processed/cpt_dados",
+    "_nota_raiz": "Preparada por scripts/preparar_cpt.py COM --remocoes da varredura; sugestão: --max-fichas-por-fonte 400000000 --semente-arquivos 17 (o piloto usa ~310 M fichas da maior fonte; o teto deixa as épocas abaixo de 1).",
+    "fontes": {
+      "redpajama_fisica": 0.62,
+      "pes2o_fisica": 0.15,
+      "openwebmath_fisica": 0.12,
+      "redpajama_math_cs": 0.11
+    },
+    "_nota_fontes": "PESOS PROVISÓRIOS: a DOC-06 §2.3 renormalizada sobre os quatro componentes que existem (papers arXiv 34 → redpajama_fisica; journals 8 → pes2o_fisica; StackExchange 7 → openwebmath_fisica; matemática de apoio 6 → redpajama_math_cs). FALTAM: o replay geral de 5% do DOC-08 §5.1(2) — o seguro contra o esquecimento (G2.3) —, o código científico de 5%, livros, teses, relatórios e o sintético. Sem o replay, a varredura de LR do §5.3 não mede o que o DOC-08 pede.",
+    "contexto": 4096,
+    "micro_lote": 1,
+    "acumulacao": 32,
+    "_nota_lote": "32 janelas de 4.096 = 131.072 fichas por passo, 16 micro-lotes por GPU com 2 processos. O lote do passo é o mesmo com 1 ou 2 processos.",
+    "semente": 17,
+    "semente_validacao": 0,
+    "frac_validacao": 0.001,
+    "bloco_validacao": 16,
+    "amostras_por_rodada": 1000
+  },
+  "treino": {
+    "fichas_alvo": 500000000,
+    "_nota_fichas": "0,5 B fichas → 3.815 passos (o script deriva total_passos). A ponta de baixo do intervalo do ADR-0006 §2.3; pela conta do ADR (105–350 h de T4 por bilhão), ~55–175 h de cota, 2 a 6 semanas de Kaggle. Mudar o alvo depois de começar muda o total de passos, a agenda e o hash: a retomada recusa. Decida antes.",
+    "lr_pico": 3e-5,
+    "frac_aquecimento": 0.015,
+    "agenda": "cosseno",
+    "piso_frac": 0.1,
+    "otimizador": "adamw8bit",
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-8,
+    "decaimento": 0.1,
+    "_nota_decaimento": "O DOC-08 §5.2 pede o decaimento 'igual ao da base'; o da Qwen3 não é publicado. 0,1 é o valor comum, não o da base.",
+    "recorte": 1.0,
+    "bloco_perda": 512,
+    "projecao_fp32": false,
+    "checkpoint_ativacoes": true,
+    "max_nao_finitas_seguidas": 5,
+    "semente": 17,
+    "fsdp_meia_precisao": false,
+    "passos_validacao": 250,
+    "max_janelas_validacao": 32,
+    "pico_flops": 65e12,
+    "_nota_pico_flops": "O fp16 nominal da T4 (65 TFLOPS, tensor cores), POR GPU: o MFU do log divide pelo pico × número de processos."
+  },
+  "pico": {
+    "janela": 100,
+    "sigmas": 4.0,
+    "fator_grad": 10.0,
+    "passos_lr_reduzida": 500,
+    "fator_lr": 0.5,
+    "max_spikes": 3,
+    "janela_max_spikes": 5000,
+    "minimo_para_julgar": 30
+  },
+  "sessao": {
+    "_nota": "Para o Kaggle: /kaggle/working tem 20 GB e um checkpoint da 1,7B tem ~10,5 GB (pesos fp32 6,9 + Adam de 8 bits ~3,5). Por isso UM checkpoint (o padrão do código é o do DOC-08 §7.1, os 3 últimos + 1 a cada 10%, que não cabe aqui), liberado antes de gravar o próximo; a rede de segurança é o checkpoint da sessão anterior, na entrada só de leitura (--retomar-de). Retomando na MESMA pasta (--retomar), o checkpoint de origem só sai depois do primeiro checkpoint completo da sessão, e essa gravação pede espaço para dois. O prazo vem da linha de comando (--prazo-horas ou --prazo-ate; prazo_s aqui é recusado); sem prazo, com liberar_antes_de_gravar, o script recusa, a menos de --sem-prazo.",
+    "margem_s": 600,
+    "fator_seguranca": 1.5,
+    "intervalo_checkpoint_s": 900,
+    "estimativa_gravacao_s": 300,
+    "estimativa_passo_s": 120,
+    "retencao_ultimos": 1,
+    "retencao_marcos_frac": null,
+    "liberar_antes_de_gravar": true,
+    "checkpoint_inicial": true,
+    "exportar_ao_concluir": true
+  }
+}
